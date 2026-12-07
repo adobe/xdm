@@ -24,10 +24,22 @@
               "title": "Conversion Metrics",
               "description": "Detailed conversion tracking metrics",
               "properties": {
+                "xdm:allConversions": {
+                  "type": "number",
+                  "title": "All Conversions",
+                  "description": "Conversions for every tracked conversion action, including secondary actions that are not used for bidding and, where the network counts them, view-through conversions (e.g. Google Ads metrics.all_conversions, Meta actions, TikTok total_* conversion metrics, Pinterest TOTAL_CONVERSIONS, the sum of Snapchat conversion_* event metrics). Usually greater than or equal to xdm:paidMedia.xdm:metrics.xdm:conversions, which counts only the primary (bidding / optimization-goal) conversion actions.",
+                  "minimum": 0
+                },
+                "xdm:allConversionsValue": {
+                  "type": "number",
+                  "title": "All Conversions Value",
+                  "description": "Value of the conversions counted in xdm:allConversions, in account currency (e.g. Google Ads metrics.all_conversions_value, Meta action_values). For the value of primary conversions only, use xdm:paidMedia.xdm:metrics.xdm:conversionValue.",
+                  "minimum": 0
+                },
                 "xdm:postClickConversions": {
                   "type": "number",
                   "title": "Post-Click Conversions",
-                  "description": "Conversions attributed to clicks",
+                  "description": "Conversions attributed to clicks, counted across every tracked conversion action (the same basis as xdm:allConversions)",
                   "minimum": 0,
                   "meta:titleId": "conversion-metrics##xdm:postClickConversions##title##10011",
                   "meta:descriptionId": "conversion-metrics##xdm:postClickConversions##description##40191"
@@ -35,7 +47,7 @@
                 "xdm:postViewConversions": {
                   "type": "number",
                   "title": "Post-View Conversions",
-                  "description": "Conversions attributed to views",
+                  "description": "Conversions attributed to views, counted across every tracked conversion action (the same basis as xdm:allConversions)",
                   "minimum": 0,
                   "meta:titleId": "conversion-metrics##xdm:postViewConversions##title##67091",
                   "meta:descriptionId": "conversion-metrics##xdm:postViewConversions##description##35571"
@@ -132,7 +144,7 @@
                 "xdm:conversionRate": {
                   "type": "number",
                   "title": "Conversion Rate",
-                  "description": "(DEPRECATED — use xdm:conversionRateUncapped instead. Capped at 1.0 and cannot represent rates >1.0 where all-conversions counts include multiple conversions per click.) Overall conversion rate (conversions/clicks).",
+                  "description": "(DEPRECATED — use xdm:conversionRateUncapped instead. Capped at 1.0 and cannot represent rates >1.0 where networks count multiple conversions per click.) Conversion rate for primary conversions (xdm:paidMedia.xdm:metrics.xdm:conversions / clicks).",
                   "meta:status": "deprecated",
                   "minimum": 0,
                   "maximum": 1,
@@ -142,7 +154,7 @@
                 "xdm:conversionRateUncapped": {
                   "type": "number",
                   "title": "Conversion Rate (Uncapped)",
-                  "description": "Overall conversion rate (conversions/clicks). Can exceed 1.0 because all-conversions counts can include multiple conversions per click.",
+                  "description": "Conversion rate for primary conversions (xdm:paidMedia.xdm:metrics.xdm:conversions / clicks). Can exceed 1.0 because networks can count multiple conversions per click.",
                   "meta:status": "stable",
                   "minimum": 0,
                   "meta:titleId": "conversion-metrics##xdm:conversionRateUncapped##title##78651",
@@ -250,7 +262,7 @@
                 "xdm:averageOrderValue": {
                   "type": "number",
                   "title": "Average Order Value",
-                  "description": "Average value per conversion",
+                  "description": "Average value per primary conversion (xdm:paidMedia.xdm:metrics.xdm:conversionValue / xdm:paidMedia.xdm:metrics.xdm:conversions)",
                   "minimum": 0,
                   "meta:titleId": "conversion-metrics##xdm:averageOrderValue##title##70781",
                   "meta:descriptionId": "conversion-metrics##xdm:averageOrderValue##description##36331"

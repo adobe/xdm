@@ -36,8 +36,10 @@
     "xdm:conversionMetrics": {
       "xdm:allConversions": 1214,
       "xdm:allConversionsValue": 42760.0,
-      "xdm:postClickConversions": 1121,
-      "xdm:postViewConversions": 93,
+      "xdm:postClickAllConversions": 1121,
+      "xdm:postViewAllConversions": 93,
+      "xdm:postClickConversions": 284,
+      "xdm:postViewConversions": 31,
       "xdm:conversionRate": 0.089,
       "xdm:costPerAction": 20.0,
       "xdm:conversionsByType": {

@@ -40,10 +40,26 @@
                   "meta:titleId": "conversion-metrics##xdm:allConversionsValue##title##50701",
                   "meta:descriptionId": "conversion-metrics##xdm:allConversionsValue##description##92311"
                 },
+                "xdm:postClickAllConversions": {
+                  "type": "number",
+                  "title": "Post-Click All Conversions",
+                  "description": "Conversions attributed to clicks, counted across every tracked conversion action (the same basis as xdm:allConversions). Unlike xdm:postClickConversions, this field always includes secondary conversion actions.",
+                  "minimum": 0,
+                  "meta:titleId": "conversion-metrics##xdm:postClickAllConversions##title##51901",
+                  "meta:descriptionId": "conversion-metrics##xdm:postClickAllConversions##description##55831"
+                },
+                "xdm:postViewAllConversions": {
+                  "type": "number",
+                  "title": "Post-View All Conversions",
+                  "description": "Conversions attributed to views, counted across every tracked conversion action (the same basis as xdm:allConversions). Unlike xdm:postViewConversions, this field always includes secondary conversion actions.",
+                  "minimum": 0,
+                  "meta:titleId": "conversion-metrics##xdm:postViewAllConversions##title##51051",
+                  "meta:descriptionId": "conversion-metrics##xdm:postViewAllConversions##description##53421"
+                },
                 "xdm:postClickConversions": {
                   "type": "number",
                   "title": "Post-Click Conversions",
-                  "description": "Conversions attributed to clicks, counted across every tracked conversion action (the same basis as xdm:allConversions)",
+                  "description": "Conversions attributed to clicks",
                   "minimum": 0,
                   "meta:titleId": "conversion-metrics##xdm:postClickConversions##title##10011",
                   "meta:descriptionId": "conversion-metrics##xdm:postClickConversions##description##40191"
@@ -51,7 +67,7 @@
                 "xdm:postViewConversions": {
                   "type": "number",
                   "title": "Post-View Conversions",
-                  "description": "Conversions attributed to views, counted across every tracked conversion action (the same basis as xdm:allConversions)",
+                  "description": "Conversions attributed to views",
                   "minimum": 0,
                   "meta:titleId": "conversion-metrics##xdm:postViewConversions##title##67091",
                   "meta:descriptionId": "conversion-metrics##xdm:postViewConversions##description##35571"
@@ -274,7 +290,7 @@
                 "xdm:totalOrderValue": {
                   "type": "number",
                   "title": "Total Order Value",
-                  "description": "Total value of all conversions",
+                  "description": "Total value of primary conversions, the same basis as xdm:paidMedia.xdm:metrics.xdm:conversionValue. For the value of every tracked conversion action, use xdm:allConversionsValue.",
                   "minimum": 0,
                   "meta:titleId": "conversion-metrics##xdm:totalOrderValue##title##26391",
                   "meta:descriptionId": "conversion-metrics##xdm:totalOrderValue##description##38021"

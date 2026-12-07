@@ -1,0 +1,44 @@
+{
+  "xdm:whatsappWebhook": {
+    "xdm:object": "whatsapp_business_account",
+    "xdm:entry": [
+      {
+        "xdm:id": "123456789",
+        "xdm:changes": [
+          {
+            "xdm:field": "messages",
+            "xdm:value": {
+              "xdm:messaging_product": "whatsapp",
+              "xdm:metadata": {
+                "xdm:display_phone_number": "15550100100",
+                "xdm:phone_number_id": "987654321"
+              },
+              "xdm:contacts": [
+                {
+                  "xdm:wa_id": "15550100102",
+                  "xdm:profile": { "xdm:name": "Carousel Only Example" }
+                }
+              ],
+              "xdm:messages": [
+                {
+                  "xdm:id": "wamid.carousel-only",
+                  "xdm:from": "15550100102",
+                  "xdm:timestamp": "1716825600",
+                  "xdm:context": {
+                    "xdm:from": "15550100100",
+                    "xdm:id": "wamid.carousel-request-2"
+                  },
+                  "xdm:type": "button",
+                  "xdm:button": {
+                    "xdm:payload": "more-aloes",
+                    "xdm:text": "Send me more like this!"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

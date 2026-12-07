@@ -720,23 +720,50 @@
                                   },
                                   "xdm:interactive": {
                                     "title": "Interactive Reply",
-                                    "description": "Present when type = 'interactive'. Sent when a user taps a button or selects a list item.",
+                                    "description": "Present when type = 'interactive'. Sent when a user taps a button, selects a list item, or completes a WhatsApp Flow.",
                                     "type": "object",
                                     "properties": {
                                       "xdm:type": {
                                         "title": "Interactive Type",
-                                        "description": "'button_reply' when a quick-reply button is tapped; 'list_reply' when a list item is selected.",
+                                        "description": "'button_reply' when an interactive quick-reply button is tapped; 'list_reply' when a list item is selected; 'nfm_reply' when a Flow is completed.",
                                         "type": "string",
-                                        "enum": ["button_reply", "list_reply"],
+                                        "enum": [
+                                          "button_reply",
+                                          "list_reply",
+                                          "nfm_reply"
+                                        ],
                                         "meta:enum": {
                                           "button_reply": "Button Reply",
-                                          "list_reply": "List Reply"
+                                          "list_reply": "List Reply",
+                                          "nfm_reply": "Flow Reply"
                                         },
                                         "meta:titleId": "whatsapp-webhook##xdm:type##title##89011",
                                         "meta:descriptionId": "whatsapp-webhook##xdm:type##description##37991",
                                         "meta:enumId": {
                                           "button_reply": "whatsapp-webhook##xdm:type##meta:enum##button_reply##70811",
                                           "list_reply": "whatsapp-webhook##xdm:type##meta:enum##list_reply##12181"
+                                        }
+                                      },
+                                      "xdm:nfm_reply": {
+                                        "title": "Flow Reply",
+                                        "description": "Present when interactive.type = 'nfm_reply'. Contains the completed Flow response. Meta does not supply a Flow ID; correlate using context.id or a custom identifier inside response_json.",
+                                        "type": "object",
+                                        "properties": {
+                                          "xdm:name": {
+                                            "title": "Flow Reply Name",
+                                            "description": "The Flow response message name, normally 'flow'.",
+                                            "type": "string"
+                                          },
+                                          "xdm:body": {
+                                            "title": "Flow Reply Body",
+                                            "description": "The Flow response message body, normally 'Sent'. This is not the submitted form data.",
+                                            "type": "string"
+                                          },
+                                          "xdm:response_json": {
+                                            "title": "Flow Response JSON",
+                                            "description": "JSON-encoded string supplied by Meta containing Flow-specific submitted data. Preserve the string without adding XDM prefixes to its embedded keys. The fields are defined by the Flow or its endpoint and may include flow_token or a custom Flow identifier.",
+                                            "type": "string"
+                                          }
                                         }
                                       },
                                       "xdm:button_reply": {
@@ -788,12 +815,12 @@
                                   },
                                   "xdm:button": {
                                     "title": "Button",
-                                    "description": "Present when type = 'button'. Sent when a user taps a button in a template message.",
+                                    "description": "Present when type = 'button'. Sent when a user taps a quick-reply button in a template message, including a media card carousel. The reply does not contain the outbound carousel cards.",
                                     "type": "object",
                                     "properties": {
                                       "xdm:payload": {
                                         "title": "Payload",
-                                        "description": "Developer-defined payload for the button.",
+                                        "description": "Developer-defined payload for the quick-reply button. For carousel templates, the sender can encode a card or product identifier here; Meta does not supply a separate card index in this reply.",
                                         "type": "string",
                                         "meta:titleId": "whatsapp-webhook##xdm:payload##title##68711",
                                         "meta:descriptionId": "whatsapp-webhook##xdm:payload##description##22101"

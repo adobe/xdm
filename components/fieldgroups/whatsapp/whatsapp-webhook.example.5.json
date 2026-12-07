@@ -1,0 +1,80 @@
+{
+  "xdm:whatsappWebhook": {
+    "xdm:object": "whatsapp_business_account",
+    "xdm:entry": [
+      {
+        "xdm:id": "123456789",
+        "xdm:changes": [
+          {
+            "xdm:field": "messages",
+            "xdm:value": {
+              "xdm:messaging_product": "whatsapp",
+              "xdm:metadata": {
+                "xdm:display_phone_number": "15550100100",
+                "xdm:phone_number_id": "987654321"
+              },
+              "xdm:contacts": [
+                {
+                  "xdm:wa_id": "15550100104",
+                  "xdm:profile": {
+                    "xdm:name": "Flow Carousel And Text Example"
+                  }
+                }
+              ],
+              "xdm:messages": [
+                {
+                  "xdm:id": "wamid.mixed-question",
+                  "xdm:from": "15550100104",
+                  "xdm:timestamp": "1716825600",
+                  "xdm:type": "text",
+                  "xdm:text": { "xdm:body": "Help me choose a plant." }
+                },
+                {
+                  "xdm:id": "wamid.mixed-flow",
+                  "xdm:from": "15550100104",
+                  "xdm:timestamp": "1716825660",
+                  "xdm:context": {
+                    "xdm:from": "15550100100",
+                    "xdm:id": "wamid.flow-request-4"
+                  },
+                  "xdm:type": "interactive",
+                  "xdm:interactive": {
+                    "xdm:type": "nfm_reply",
+                    "xdm:nfm_reply": {
+                      "xdm:name": "flow",
+                      "xdm:body": "Sent",
+                      "xdm:response_json": "{\"flow_token\":\"example-flow-4\",\"light\":\"indirect\",\"pets\":true}"
+                    }
+                  }
+                },
+                {
+                  "xdm:id": "wamid.mixed-carousel",
+                  "xdm:from": "15550100104",
+                  "xdm:timestamp": "1716825720",
+                  "xdm:context": {
+                    "xdm:from": "15550100100",
+                    "xdm:id": "wamid.carousel-request-4"
+                  },
+                  "xdm:type": "button",
+                  "xdm:button": {
+                    "xdm:payload": "more-aloes",
+                    "xdm:text": "Send me more like this!"
+                  }
+                },
+                {
+                  "xdm:id": "wamid.mixed-followup",
+                  "xdm:from": "15550100104",
+                  "xdm:timestamp": "1716825780",
+                  "xdm:type": "text",
+                  "xdm:text": {
+                    "xdm:body": "Is this plant suitable for a small room?"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -28,13 +28,17 @@
                   "type": "number",
                   "title": "All Conversions",
                   "description": "Conversions for every tracked conversion action, including secondary actions that are not used for bidding and, where the network counts them, view-through conversions (e.g. Google Ads metrics.all_conversions, Meta actions, TikTok total_* conversion metrics, Pinterest TOTAL_CONVERSIONS, the sum of Snapchat conversion_* event metrics). Usually greater than or equal to xdm:paidMedia.xdm:metrics.xdm:conversions, which counts only the primary (bidding / optimization-goal) conversion actions.",
-                  "minimum": 0
+                  "minimum": 0,
+                  "meta:titleId": "conversion-metrics##xdm:allConversions##title##71221",
+                  "meta:descriptionId": "conversion-metrics##xdm:allConversions##description##56511"
                 },
                 "xdm:allConversionsValue": {
                   "type": "number",
                   "title": "All Conversions Value",
                   "description": "Value of the conversions counted in xdm:allConversions, in account currency (e.g. Google Ads metrics.all_conversions_value, Meta action_values). For the value of primary conversions only, use xdm:paidMedia.xdm:metrics.xdm:conversionValue.",
-                  "minimum": 0
+                  "minimum": 0,
+                  "meta:titleId": "conversion-metrics##xdm:allConversionsValue##title##50701",
+                  "meta:descriptionId": "conversion-metrics##xdm:allConversionsValue##description##92311"
                 },
                 "xdm:postClickConversions": {
                   "type": "number",

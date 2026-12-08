@@ -1,0 +1,18 @@
+{
+  "xdm:loyalty": {
+    "xdm:program": "Cafe Rewards",
+    "xdm:rfm": {
+      "xdm:last90Days": {
+        "xdm:asOf": "2026-11-23T00:00:00Z",
+        "xdm:purchasePeriodDays": 7,
+        "xdm:recencyDays": 2,
+        "xdm:frequency": 3,
+        "xdm:monetary": 420.5,
+        "xdm:recencyScore": 5,
+        "xdm:frequencyScore": 4,
+        "xdm:monetaryScore": 4,
+        "xdm:method": "adobe-rfm/v1"
+      }
+    }
+  }
+}

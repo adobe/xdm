@@ -24,8 +24,71 @@
     ]
   },
   "meta:intendedToExtend": ["https://ns.adobe.com/xdm/context/profile"],
-  "description": "Loyalty details such as ID, points, join date, program, and status. ",
+  "description": "Loyalty details such as ID, points, join date, program, status, and RFM analysis.",
   "definitions": {
+    "rfm-result": {
+      "type": "object",
+      "properties": {
+        "xdm:asOf": {
+          "title": "RFM As Of",
+          "type": "string",
+          "format": "date-time",
+          "description": "Exclusive end of the lookback history used for this result, not the computation or ingestion time."
+        },
+        "xdm:purchasePeriodDays": {
+          "title": "Purchase Period In Days",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Estimated purchase-period duration in days, computed within the lookback history for this result. Frequency counts qualifying purchases within this purchase period, rather than necessarily across the full lookback."
+        },
+        "xdm:recencyDays": {
+          "title": "Recency In Days",
+          "type": "number",
+          "minimum": 0,
+          "description": "Elapsed time in days since the latest qualifying purchase, measured at asOf according to the identified method."
+        },
+        "xdm:frequency": {
+          "title": "Purchase Frequency",
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of qualifying purchases within the estimated purchase period identified by purchasePeriodDays. This is not necessarily the purchase count across the full lookback history."
+        },
+        "xdm:monetary": {
+          "title": "Monetary Value",
+          "type": "number",
+          "description": "Total monetary value of qualifying purchases across the full lookback history, using a consistent monetary basis supplied by the producer."
+        },
+        "xdm:recencyScore": {
+          "title": "Recency Score",
+          "type": "integer",
+          "description": "Score derived from purchase recency. The identified method defines the scoring scale and thresholds."
+        },
+        "xdm:frequencyScore": {
+          "title": "Frequency Score",
+          "type": "integer",
+          "description": "Score derived from purchase frequency. The identified method defines the scoring scale and thresholds."
+        },
+        "xdm:monetaryScore": {
+          "title": "Monetary Score",
+          "type": "integer",
+          "description": "Score derived from monetary value. The identified method defines the scoring scale and thresholds."
+        },
+        "xdm:cohort": {
+          "title": "RFM Cohort",
+          "type": "string",
+          "description": "RFM classification assigned by the identified method, which defines the cohort labels and assignment rules."
+        },
+        "xdm:method": {
+          "title": "RFM Calculation Method",
+          "type": "string",
+          "minLength": 1,
+          "description": "Versioned identifier for the RFM calculation convention, including purchase-period estimation, purchase qualification, measurement, scoring, and cohort assignment. An identifier has a stable meaning; semantic changes use a new identifier. Other producers may supply their own documented identifiers.",
+          "meta:enum": {
+            "adobe-rfm/v1": "Adobe RFM version 1: estimates the purchase period from the lookback history, counts qualifying purchases within that purchase period for frequency, and totals monetary value across the full lookback. Produces component scores from 1 to 5, with recency scoring relative to the purchase cycle, and assigns a cohort from the component scores."
+          }
+        }
+      }
+    },
     "loyalty-details": {
       "properties": {
         "xdm:loyalty": {
@@ -360,6 +423,23 @@
               "description": "Points that have been returned to the customer's account due to refunds or adjustments.",
               "meta:titleId": "profile-loyalty-details##xdm:returnedPoints##title##33334",
               "meta:descriptionId": "profile-loyalty-details##xdm:returnedPoints##description##44445"
+            },
+            "xdm:rfm": {
+              "title": "Recency, Frequency, And Monetary Analysis",
+              "type": "object",
+              "description": "RFM results organized by explicitly defined analysis lookbacks. Each result carries its own asOf cutoff and calculation method.",
+              "properties": {
+                "xdm:last90Days": {
+                  "title": "Last 90 Days RFM",
+                  "type": "object",
+                  "description": "RFM analysis using the 90-day lookback [asOf - 90 days, asOf). Monetary value covers this full lookback; frequency counts purchases within the purchase period estimated from that history, as identified by purchasePeriodDays.",
+                  "allOf": [
+                    {
+                      "$ref": "#/definitions/rfm-result"
+                    }
+                  ]
+                }
+              }
             },
             "xdm:rewards": {
               "title": "Loyalty Rewards",

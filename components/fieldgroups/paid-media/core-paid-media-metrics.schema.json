@@ -102,7 +102,7 @@
                 "xdm:conversions": {
                   "type": "number",
                   "title": "Conversions",
-                  "description": "Total number of conversions",
+                  "description": "Conversions for the campaign's primary conversion actions: the actions the network uses for bidding and optimization (e.g. Google Ads metrics.conversions, Meta results, TikTok conversion). Secondary conversion actions are not included. For every tracked conversion action, use xdm:paidMedia.xdm:conversionMetrics.xdm:allConversions.",
                   "minimum": 0,
                   "meta:titleId": "core-metrics##xdm:conversions##title##37911",
                   "meta:descriptionId": "core-metrics##xdm:conversions##description##50201"
@@ -110,7 +110,7 @@
                 "xdm:conversionValue": {
                   "type": "number",
                   "title": "Conversion Value",
-                  "description": "Total value of conversions in account currency",
+                  "description": "Value of the primary conversions counted in xdm:conversions, in account currency (e.g. Google Ads metrics.conversions_value). For the value of every tracked conversion action, use xdm:paidMedia.xdm:conversionMetrics.xdm:allConversionsValue.",
                   "minimum": 0,
                   "meta:titleId": "core-metrics##xdm:conversionValue##title##30901",
                   "meta:descriptionId": "core-metrics##xdm:conversionValue##description##97931"
@@ -118,7 +118,7 @@
                 "xdm:costPerConversion": {
                   "type": "number",
                   "title": "Cost Per Conversion",
-                  "description": "Average cost per conversion",
+                  "description": "Average cost per primary conversion (spend / xdm:conversions)",
                   "minimum": 0,
                   "meta:titleId": "core-metrics##xdm:costPerConversion##title##94531",
                   "meta:descriptionId": "core-metrics##xdm:costPerConversion##description##34831"
@@ -126,7 +126,7 @@
                 "xdm:roas": {
                   "type": "number",
                   "title": "Return on Ad Spend",
-                  "description": "Return on ad spend (conversion value / spend)",
+                  "description": "Return on ad spend for primary conversions (xdm:conversionValue / spend)",
                   "minimum": 0,
                   "meta:titleId": "core-metrics##xdm:roas##title##43141",
                   "meta:descriptionId": "core-metrics##xdm:roas##description##16451"

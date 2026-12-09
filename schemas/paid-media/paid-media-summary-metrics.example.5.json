@@ -34,6 +34,10 @@
       "xdm:optimizationGoal": "TARGET_CPA"
     },
     "xdm:conversionMetrics": {
+      "xdm:allConversions": 1214,
+      "xdm:allConversionsValue": 42760.0,
+      "xdm:postClickAllConversions": 1121,
+      "xdm:postViewAllConversions": 93,
       "xdm:postClickConversions": 284,
       "xdm:postViewConversions": 31,
       "xdm:conversionRate": 0.089,

@@ -1,0 +1,40 @@
+{
+  "meta:license": [
+    "Copyright 2026 Adobe Systems Incorporated. All rights reserved.",
+    "This work is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license",
+    "you may not use this file except in compliance with the License. You may obtain a copy",
+    "of the License at https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "$id": "https://ns.adobe.com/experience/decisioning/profile-exd",
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "title": "ExD Decision Profile Snapshot Metadata",
+  "description": "Correlates a historical profile snapshot with the decision for which its attributes were captured.",
+  "type": "object",
+  "meta:extensible": true,
+  "meta:abstract": true,
+  "meta:intendedToExtend": ["https://ns.adobe.com/xdm/context/profile"],
+  "definitions": {
+    "profile-exd": {
+      "type": "object",
+      "properties": {
+        "https://ns.adobe.com/experience/decisioning/exdRequestId": {
+          "title": "ExD Request Identifier",
+          "description": "The identifier of the decision execution associated with this profile snapshot. This value matches the request identifier in the corresponding decision record.",
+          "type": "string"
+        },
+        "https://ns.adobe.com/experience/decisioning/timestamp": {
+          "title": "Decision Timestamp",
+          "description": "The time of the decision associated with this profile snapshot. This value matches the decision record's timestamp, not the snapshot capture or ingestion time.",
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/definitions/profile-exd"
+    }
+  ],
+  "meta:status": "experimental"
+}

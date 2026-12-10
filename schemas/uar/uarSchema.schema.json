@@ -1,0 +1,27 @@
+{
+  "meta:license": [
+    "Copyright 2026 Adobe Systems Incorporated. All rights reserved.",
+    "This work is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license",
+    "you may not use this file except in compliance with the License. You may obtain a copy",
+    "of the License at https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "$id": "https://ns.adobe.com/xdm/schemas/uarSchema",
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "title": "User Activity Regions Schema",
+  "description": "A standard schema for user activity region data, combining XDM Individual Profile with identity information and the regions and timestamps where profile data was captured.",
+  "type": "object",
+  "meta:extensible": false,
+  "meta:abstract": false,
+  "allOf": [
+    {
+      "$ref": "https://ns.adobe.com/xdm/context/profile"
+    },
+    {
+      "$ref": "https://ns.adobe.com/xdm/context/identitymap"
+    },
+    {
+      "$ref": "https://ns.adobe.com/experience/profile-edgeregion"
+    }
+  ],
+  "meta:status": "experimental"
+}

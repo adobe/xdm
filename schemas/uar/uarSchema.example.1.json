@@ -1,0 +1,19 @@
+{
+  "xdm:identityMap": {
+    "ECID": [
+      {
+        "xdm:id": "92312748749128",
+        "xdm:authenticatedState": "ambiguous",
+        "xdm:primary": true
+      }
+    ]
+  },
+  "xdm:userActivityRegions": {
+    "VA6": {
+      "xdm:captureTimestamp": "2026-12-08T15:52:20+00:00"
+    },
+    "OR2": {
+      "xdm:captureTimestamp": "2026-12-08T16:10:00+00:00"
+    }
+  }
+}

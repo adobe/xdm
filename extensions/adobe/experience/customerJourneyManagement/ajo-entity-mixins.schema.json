@@ -438,6 +438,53 @@
               "title": "Orchestrated Campaign Secondary Dimension",
               "type": "string",
               "description": "Represents the secondary sending dimension for the orchestrated campaign action."
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/entities/version": {
+              "title": "Orchestrated Campaign Version",
+              "type": "string",
+              "description": "Represents the version number of the Orchestrated Campaign"
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/entities/type": {
+              "title": "Orchestrated Campaign Type",
+              "type": "string",
+              "description": "Represents how the Orchestrated Campaign is scheduled to run",
+              "meta:enum": {
+                "asap": "As soon as possible",
+                "once": "Once at a scheduled time",
+                "recurring": "Recurring",
+                "apiTriggered": "API triggered"
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/entities/startAt": {
+              "title": "Orchestrated Campaign Start Time",
+              "type": "string",
+              "format": "date-time",
+              "description": "Time at which the Orchestrated Campaign is scheduled to start"
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/entities/endAt": {
+              "title": "Orchestrated Campaign End Time",
+              "type": "string",
+              "format": "date-time",
+              "description": "Time at which the Orchestrated Campaign is scheduled to end"
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/entities/createdAt": {
+              "title": "Orchestrated Campaign Creation Time",
+              "type": "string",
+              "format": "date-time",
+              "description": "Time at which the Orchestrated Campaign was created"
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/entities/campaignActionType": {
+              "title": "Orchestrated Campaign Action Type",
+              "type": "string",
+              "description": "Represents the type of the Orchestrated Campaign action, for example readAudience, split or ajoEmailCampaign"
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/entities/audienceIDs": {
+              "title": "Orchestrated Campaign Action Audience IDs",
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Represents the IDs of the audiences read by the Orchestrated Campaign action"
             }
           }
         },

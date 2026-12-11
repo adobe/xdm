@@ -1,0 +1,267 @@
+{
+  "meta:license": [
+    "Copyright 2026 Adobe Systems Incorporated. All rights reserved.",
+    "This work is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license",
+    "you may not use this file except in compliance with the License. You may obtain a copy",
+    "of the License at https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "$id": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration",
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "title": "Orchestrated Campaign Execution Event Fields",
+  "type": "object",
+  "meta:extensible": true,
+  "meta:abstract": true,
+  "meta:intendedToExtend": ["https://ns.adobe.com/xdm/classes/summarymetrics"],
+  "description": "A set of fields for Orchestrated Campaign step and lifecycle execution events.",
+  "definitions": {
+    "campaignOrchestration": {
+      "properties": {
+        "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration": {
+          "title": "Campaign Orchestration",
+          "type": "object",
+          "description": "Orchestrated Campaign execution details.",
+          "properties": {
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/eventType": {
+              "title": "Event Type",
+              "type": "string",
+              "description": "Type of Orchestrated Campaign execution event.",
+              "meta:enum": {
+                "ocTask": "Task event for a campaign step",
+                "ocLifecycle": "Campaign lifecycle event"
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/eventSubType": {
+              "title": "Event Sub Type",
+              "type": "string",
+              "description": "Sub type of the execution event.",
+              "meta:enum": {
+                "init": "Task initialized",
+                "call": "Task called",
+                "recall": "Task recalled",
+                "schedule": "Task scheduled",
+                "postEvent": "Task emitted a transition",
+                "complete": "Task completed",
+                "abort": "Task aborted",
+                "timeout": "Task timed out",
+                "published": "Campaign published",
+                "paused": "Campaign paused",
+                "resumed": "Campaign resumed",
+                "stopped": "Campaign stopped",
+                "finished": "Campaign finished"
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/triggerType": {
+              "title": "Trigger Type",
+              "type": "string",
+              "description": "Who or what triggered a lifecycle event.",
+              "meta:enum": {
+                "user": "Triggered by a user",
+                "system": "Triggered by the system"
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
+              "title": "Orchestrated Campaign",
+              "type": "object",
+              "description": "Orchestrated Campaign that produced the event.",
+              "properties": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/ID": {
+                  "title": "Orchestrated Campaign ID",
+                  "type": "string",
+                  "description": "Identifier of the Orchestrated Campaign."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/versionID": {
+                  "title": "Orchestrated Campaign Version ID",
+                  "type": "string",
+                  "description": "Identifier of the Orchestrated Campaign version."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/name": {
+                  "title": "Orchestrated Campaign Name",
+                  "type": "string",
+                  "description": "Name of the Orchestrated Campaign."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/version": {
+                  "title": "Orchestrated Campaign Version",
+                  "type": "string",
+                  "description": "Version number of the Orchestrated Campaign."
+                }
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/instance": {
+              "title": "Instance",
+              "type": "object",
+              "description": "Execution run of the Orchestrated Campaign.",
+              "properties": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/executionID": {
+                  "title": "Execution ID",
+                  "type": "string",
+                  "description": "Identifier of the campaign run."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/batchInstanceID": {
+                  "title": "Batch Instance ID",
+                  "type": "string",
+                  "description": "Identifier of the delivery batch for the run."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/isSimulation": {
+                  "title": "Is Simulation",
+                  "type": "boolean",
+                  "description": "Whether the run is a simulation (test) run."
+                }
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/activity": {
+              "title": "Activity",
+              "type": "object",
+              "description": "Campaign step that produced the event.",
+              "properties": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/ID": {
+                  "title": "Activity ID",
+                  "type": "string",
+                  "description": "Identifier of the campaign step."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/name": {
+                  "title": "Activity Name",
+                  "type": "string",
+                  "description": "Name of the campaign step."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/type": {
+                  "title": "Activity Type",
+                  "type": "string",
+                  "description": "Type of the campaign step, for example readAudience, split or ajoEmailCampaign."
+                }
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/task": {
+              "title": "Task",
+              "type": "object",
+              "description": "Execution of a campaign step within a run.",
+              "properties": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/ID": {
+                  "title": "Task ID",
+                  "type": "string",
+                  "description": "Identifier of the task."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/status": {
+                  "title": "Task Status",
+                  "type": "string",
+                  "description": "Status of the task.",
+                  "meta:enum": {
+                    "PENDING": "Pending",
+                    "SUCCESS": "Succeeded",
+                    "FAILED": "Failed",
+                    "SKIPPED": "Skipped",
+                    "ABORTED": "Aborted",
+                    "TIMEOUT": "Timed out"
+                  }
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/startedAt": {
+                  "title": "Started At",
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Time at which the task started."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/duration": {
+                  "title": "Duration",
+                  "type": "integer",
+                  "description": "Duration of the task in milliseconds."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/iteration": {
+                  "title": "Iteration",
+                  "type": "integer",
+                  "description": "Iteration number for recalled or scheduled tasks."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/pendingReason": {
+                  "title": "Pending Reason",
+                  "type": "string",
+                  "description": "Reason the task is pending."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/nextScheduleAt": {
+                  "title": "Next Schedule At",
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Time at which the task is next scheduled to run."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/abortReason": {
+                  "title": "Abort Reason",
+                  "type": "string",
+                  "description": "Reason the task was aborted."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/inputCount": {
+                  "title": "Input Count",
+                  "type": "integer",
+                  "description": "Number of profiles entering the step."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/outputCount": {
+                  "title": "Output Count",
+                  "type": "integer",
+                  "description": "Number of profiles leaving the step."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/error": {
+                  "title": "Error",
+                  "type": "object",
+                  "description": "Error details for a failed task.",
+                  "properties": {
+                    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/code": {
+                      "title": "Error Code",
+                      "type": "string",
+                      "description": "Error code of the failed task."
+                    },
+                    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/category": {
+                      "title": "Error Category",
+                      "type": "string",
+                      "description": "Error category of the failed task."
+                    }
+                  }
+                }
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/transition": {
+              "title": "Transition",
+              "type": "object",
+              "description": "Outgoing transition emitted by a step.",
+              "properties": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/name": {
+                  "title": "Transition Name",
+                  "type": "string",
+                  "description": "Name of the transition."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/label": {
+                  "title": "Transition Label",
+                  "type": "string",
+                  "description": "Label of the transition."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/rowCount": {
+                  "title": "Row Count",
+                  "type": "integer",
+                  "description": "Number of profiles sent down the transition."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/targetActivityID": {
+                  "title": "Target Activity ID",
+                  "type": "string",
+                  "description": "Identifier of the destination activity for this outgoing transition."
+                }
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/debugInfo": {
+              "title": "Debug Info",
+              "type": "object",
+              "description": "Debugging information for the event.",
+              "properties": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/requestID": {
+                  "title": "Request ID",
+                  "type": "string",
+                  "description": "Identifier of the request that produced the event."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/definitions/campaignOrchestration"
+    }
+  ],
+  "meta:status": "experimental"
+}

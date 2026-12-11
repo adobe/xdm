@@ -1,0 +1,15 @@
+{
+  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration": {
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/eventType": "ocLifecycle",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/eventSubType": "paused",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/triggerType": "user",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/ID": "oc-101",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/versionID": "ocv-101",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/name": "Amazon Summer Sale"
+    },
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/instance": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/isSimulation": false
+    }
+  }
+}

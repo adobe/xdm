@@ -103,7 +103,16 @@
     "https://ns.adobe.com/experience/customerJourneyManagement/entities/campaignActionName": "Email Service",
     "https://ns.adobe.com/experience/customerJourneyManagement/entities/campaignActionIdentityNamespace": "Profile",
     "https://ns.adobe.com/experience/customerJourneyManagement/entities/targetDimension": "Recipients",
-    "https://ns.adobe.com/experience/customerJourneyManagement/entities/secondaryDimension": "Booking"
+    "https://ns.adobe.com/experience/customerJourneyManagement/entities/secondaryDimension": "Booking",
+    "https://ns.adobe.com/experience/customerJourneyManagement/entities/version": "1",
+    "https://ns.adobe.com/experience/customerJourneyManagement/entities/type": "recurring",
+    "https://ns.adobe.com/experience/customerJourneyManagement/entities/startAt": "2026-12-03T04:29:00Z",
+    "https://ns.adobe.com/experience/customerJourneyManagement/entities/endAt": "2026-12-31T23:59:00Z",
+    "https://ns.adobe.com/experience/customerJourneyManagement/entities/createdAt": "2026-12-01T08:00:00Z",
+    "https://ns.adobe.com/experience/customerJourneyManagement/entities/campaignActionType": "ajoEmailCampaign",
+    "https://ns.adobe.com/experience/customerJourneyManagement/entities/audienceIDs": [
+      "aud-summer-eligible"
+    ]
   },
   "https://ns.adobe.com/experience/customerJourneyManagement/entities/executableAction": {
     "https://ns.adobe.com/experience/customerJourneyManagement/entities/id": "inline campaign -1",

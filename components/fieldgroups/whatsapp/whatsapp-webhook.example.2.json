@@ -1,0 +1,48 @@
+{
+  "xdm:whatsappWebhook": {
+    "xdm:object": "whatsapp_business_account",
+    "xdm:entry": [
+      {
+        "xdm:id": "123456789",
+        "xdm:changes": [
+          {
+            "xdm:field": "messages",
+            "xdm:value": {
+              "xdm:messaging_product": "whatsapp",
+              "xdm:metadata": {
+                "xdm:display_phone_number": "15550100100",
+                "xdm:phone_number_id": "987654321"
+              },
+              "xdm:contacts": [
+                {
+                  "xdm:wa_id": "15550100101",
+                  "xdm:profile": { "xdm:name": "Flow Only Example" }
+                }
+              ],
+              "xdm:messages": [
+                {
+                  "xdm:id": "wamid.flow-only",
+                  "xdm:from": "15550100101",
+                  "xdm:timestamp": "1716825600",
+                  "xdm:context": {
+                    "xdm:from": "15550100100",
+                    "xdm:id": "wamid.flow-request-1"
+                  },
+                  "xdm:type": "interactive",
+                  "xdm:interactive": {
+                    "xdm:type": "nfm_reply",
+                    "xdm:nfm_reply": {
+                      "xdm:name": "flow",
+                      "xdm:body": "Sent",
+                      "xdm:response_json": "{\"flow_token\":\"example-flow-1\",\"preferred_category\":\"plants\",\"quantity\":2,\"subscribe\":true,\"interests\":[\"indoor\",\"low-maintenance\"]}"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

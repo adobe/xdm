@@ -1,0 +1,66 @@
+{
+  "xdm:whatsappWebhook": {
+    "xdm:object": "whatsapp_business_account",
+    "xdm:entry": [
+      {
+        "xdm:id": "123456789",
+        "xdm:changes": [
+          {
+            "xdm:field": "messages",
+            "xdm:value": {
+              "xdm:messaging_product": "whatsapp",
+              "xdm:metadata": {
+                "xdm:display_phone_number": "15550100100",
+                "xdm:phone_number_id": "987654321"
+              },
+              "xdm:contacts": [
+                {
+                  "xdm:wa_id": "15550100103",
+                  "xdm:profile": { "xdm:name": "Flow And Text Example" }
+                }
+              ],
+              "xdm:messages": [
+                {
+                  "xdm:id": "wamid.flow-text-question",
+                  "xdm:from": "15550100103",
+                  "xdm:timestamp": "1716825600",
+                  "xdm:type": "text",
+                  "xdm:text": {
+                    "xdm:body": "I would like to book a plant consultation."
+                  }
+                },
+                {
+                  "xdm:id": "wamid.flow-text-completion",
+                  "xdm:from": "15550100103",
+                  "xdm:timestamp": "1716825660",
+                  "xdm:context": {
+                    "xdm:from": "15550100100",
+                    "xdm:id": "wamid.flow-request-3"
+                  },
+                  "xdm:type": "interactive",
+                  "xdm:interactive": {
+                    "xdm:type": "nfm_reply",
+                    "xdm:nfm_reply": {
+                      "xdm:name": "flow",
+                      "xdm:body": "Sent",
+                      "xdm:response_json": "{\"appointment\":{\"day\":\"Monday\",\"period\":\"morning\"},\"notes\":null}"
+                    }
+                  }
+                },
+                {
+                  "xdm:id": "wamid.flow-text-followup",
+                  "xdm:from": "15550100103",
+                  "xdm:timestamp": "1716825720",
+                  "xdm:type": "text",
+                  "xdm:text": {
+                    "xdm:body": "Please bring indoor plant recommendations."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

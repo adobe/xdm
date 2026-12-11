@@ -1,0 +1,27 @@
+{
+  "xdm:whatsappWebhook": {
+    "xdm:object": "whatsapp_business_account",
+    "xdm:entry": [
+      {
+        "xdm:changes": [
+          {
+            "xdm:field": "messages",
+            "xdm:value": {
+              "xdm:messages": [
+                {
+                  "xdm:type": "interactive",
+                  "xdm:interactive": {
+                    "xdm:type": "nfm_reply",
+                    "xdm:nfm_reply": {
+                      "xdm:response_json": { "flow_token": "must-be-a-string" }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

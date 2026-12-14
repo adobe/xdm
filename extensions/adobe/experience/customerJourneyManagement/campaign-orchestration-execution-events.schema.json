@@ -9,7 +9,7 @@
   "$id": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationExecutionEvents",
   "title": "Orchestrated Campaign Execution Events",
   "type": "object",
-  "description": "Default schema for Orchestrated Campaign authoring lifecycle and step execution events. Composes the XDM Summary Metrics class with the Campaign Orchestration Authoring Lifecycle, Campaign Orchestration Execution Events, AJO Lifecycle, and Decisioning Proposition Interaction field groups.",
+  "description": "Default schema for Orchestrated Campaign authoring lifecycle and step execution events. Composes the XDM Summary Metrics class with the Campaign Orchestration Authoring Lifecycle, Campaign Orchestration Execution Events, and Decisioning Proposition Interaction field groups.",
   "meta:class": "https://ns.adobe.com/xdm/classes/summarymetrics",
   "meta:extensible": false,
   "meta:abstract": false,
@@ -22,9 +22,6 @@
     },
     {
       "$ref": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationExecutionEventsFields"
-    },
-    {
-      "$ref": "https://ns.adobe.com/experience/ajo/lifecycle"
     },
     {
       "$ref": "https://ns.adobe.com/experience/decisioning/proposition-interaction"

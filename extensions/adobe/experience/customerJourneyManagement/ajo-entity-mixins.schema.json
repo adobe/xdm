@@ -476,7 +476,7 @@
             "https://ns.adobe.com/experience/customerJourneyManagement/entities/campaignActionType": {
               "title": "Orchestrated Campaign Action Type",
               "type": "string",
-              "description": "Represents the type of the Orchestrated Campaign action, for example readAudience, split or ajoEmailCampaign"
+              "description": "Represents the type of the Orchestrated Campaign action, for example readAEPAudience, saveDCGroup, split or ajoEmailCampaign"
             },
             "https://ns.adobe.com/experience/customerJourneyManagement/entities/audiences": {
               "title": "Orchestrated Campaign Action Audiences",

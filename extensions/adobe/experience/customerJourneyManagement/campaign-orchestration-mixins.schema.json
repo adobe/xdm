@@ -132,7 +132,7 @@
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/type": {
                   "title": "Activity Type",
                   "type": "string",
-                  "description": "Type of the campaign step, for example readAudience, split or ajoEmailCampaign."
+                  "description": "Type of the campaign step, for example readAEPAudience, saveDCGroup, split or ajoEmailCampaign."
                 }
               }
             },

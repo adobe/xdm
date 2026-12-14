@@ -110,8 +110,11 @@
     "https://ns.adobe.com/experience/customerJourneyManagement/entities/endAt": "2026-12-31T23:59:00Z",
     "https://ns.adobe.com/experience/customerJourneyManagement/entities/createdAt": "2026-12-01T08:00:00Z",
     "https://ns.adobe.com/experience/customerJourneyManagement/entities/campaignActionType": "ajoEmailCampaign",
-    "https://ns.adobe.com/experience/customerJourneyManagement/entities/audienceIDs": [
-      "aud-summer-eligible"
+    "https://ns.adobe.com/experience/customerJourneyManagement/entities/audiences": [
+      {
+        "xdm:id": "c4e1b8a2-7f3d-4c9e-9b2a-1d5f8e3a6b04",
+        "xdm:name": "Summer Eligible Customers"
+      }
     ]
   },
   "https://ns.adobe.com/experience/customerJourneyManagement/entities/executableAction": {

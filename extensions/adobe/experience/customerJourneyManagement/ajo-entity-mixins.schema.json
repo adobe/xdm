@@ -478,13 +478,25 @@
               "type": "string",
               "description": "Represents the type of the Orchestrated Campaign action, for example readAudience, split or ajoEmailCampaign"
             },
-            "https://ns.adobe.com/experience/customerJourneyManagement/entities/audienceIDs": {
-              "title": "Orchestrated Campaign Action Audience IDs",
+            "https://ns.adobe.com/experience/customerJourneyManagement/entities/audiences": {
+              "title": "Orchestrated Campaign Action Audiences",
               "type": "array",
               "items": {
-                "type": "string"
+                "type": "object",
+                "properties": {
+                  "xdm:id": {
+                    "title": "Audience ID",
+                    "type": "string",
+                    "description": "Identifier for the audience."
+                  },
+                  "xdm:name": {
+                    "title": "Audience Name",
+                    "type": "string",
+                    "description": "Name of the audience."
+                  }
+                }
               },
-              "description": "Represents the IDs of the audiences read by the Orchestrated Campaign action"
+              "description": "Represents the audiences read by the Orchestrated Campaign action"
             }
           }
         },

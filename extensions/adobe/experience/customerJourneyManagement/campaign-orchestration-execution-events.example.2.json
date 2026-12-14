@@ -1,0 +1,30 @@
+{
+  "@id": "evt-oc-101-stopped",
+  "xdm:timestamp": "2026-12-14T11:20:00Z",
+  "https://ns.adobe.com/experience/decisioning/propositions": [
+    {
+      "xdm:scopeDetails": {
+        "xdm:correlationID": "ocv-101"
+      }
+    }
+  ],
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceType": "orchestratedCampaign",
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceId": "oc-101",
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceVersionId": "ocv-101",
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceName": "Amazon Summer Sale",
+  "https://ns.adobe.com/experience/ajo/lifecycle/action": "stopping",
+  "https://ns.adobe.com/experience/ajo/lifecycle/actionStatus": "completed",
+  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration": {
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/eventType": "ocLifecycle",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/eventSubType": "stopped",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/triggerType": "user",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/id": "oc-101",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/versionID": "ocv-101",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/name": "Amazon Summer Sale"
+    },
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/instance": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/executionMode": "production"
+    }
+  }
+}

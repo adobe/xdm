@@ -56,7 +56,8 @@
               "description": "Who or what triggered a lifecycle event.",
               "meta:enum": {
                 "user": "Triggered by a user",
-                "system": "Triggered by the system"
+                "system": "Triggered by the system",
+                "schedule": "Triggered by a schedule"
               }
             },
             "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
@@ -64,7 +65,7 @@
               "type": "object",
               "description": "Orchestrated Campaign that produced the event.",
               "properties": {
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/ID": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/id": {
                   "title": "Orchestrated Campaign ID",
                   "type": "string",
                   "description": "Identifier of the Orchestrated Campaign."
@@ -101,10 +102,15 @@
                   "type": "string",
                   "description": "Identifier of the delivery batch for the run."
                 },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/isSimulation": {
-                  "title": "Is Simulation",
-                  "type": "boolean",
-                  "description": "Whether the run is a simulation (test) run."
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/executionMode": {
+                  "title": "Execution Mode",
+                  "type": "string",
+                  "description": "Mode in which the Orchestrated Campaign run was executed.",
+                  "meta:enum": {
+                    "testRun": "Test run that does not send messages",
+                    "simulation": "Simulation run that sends messages to test profiles",
+                    "production": "Production run"
+                  }
                 }
               }
             },
@@ -113,7 +119,7 @@
               "type": "object",
               "description": "Campaign step that produced the event.",
               "properties": {
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/ID": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/id": {
                   "title": "Activity ID",
                   "type": "string",
                   "description": "Identifier of the campaign step."
@@ -135,7 +141,7 @@
               "type": "object",
               "description": "Execution of a campaign step within a run.",
               "properties": {
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/ID": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/id": {
                   "title": "Task ID",
                   "type": "string",
                   "description": "Identifier of the task."
@@ -162,6 +168,7 @@
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/duration": {
                   "title": "Duration",
                   "type": "integer",
+                  "meta:xdmType": "long",
                   "description": "Duration of the task in milliseconds."
                 },
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/iteration": {
@@ -188,11 +195,13 @@
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/inputCount": {
                   "title": "Input Count",
                   "type": "integer",
+                  "meta:xdmType": "long",
                   "description": "Number of profiles entering the step."
                 },
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/outputCount": {
                   "title": "Output Count",
                   "type": "integer",
+                  "meta:xdmType": "long",
                   "description": "Number of profiles leaving the step."
                 },
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/error": {
@@ -232,6 +241,7 @@
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/rowCount": {
                   "title": "Row Count",
                   "type": "integer",
+                  "meta:xdmType": "long",
                   "description": "Number of profiles sent down the transition."
                 },
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/targetActivityID": {

@@ -488,11 +488,6 @@
                     "title": "Audience ID",
                     "type": "string",
                     "description": "Identifier for the audience."
-                  },
-                  "xdm:name": {
-                    "title": "Audience Name",
-                    "type": "string",
-                    "description": "Name of the audience."
                   }
                 }
               },

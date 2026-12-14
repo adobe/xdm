@@ -1,30 +1,25 @@
 {
-  "@id": "evt-oc-101-stopped",
-  "xdm:timestamp": "2026-12-14T11:20:00Z",
+  "@id": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f:lifecycle:stopped:0",
+  "xdm:timestamp": "2026-11-10T08:10:02.400Z",
   "https://ns.adobe.com/experience/decisioning/propositions": [
     {
       "xdm:scopeDetails": {
-        "xdm:correlationID": "ocv-101"
+        "xdm:correlationID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f"
       }
     }
   ],
   "https://ns.adobe.com/experience/ajo/lifecycle/sourceType": "orchestratedCampaign",
-  "https://ns.adobe.com/experience/ajo/lifecycle/sourceId": "oc-101",
-  "https://ns.adobe.com/experience/ajo/lifecycle/sourceVersionId": "ocv-101",
-  "https://ns.adobe.com/experience/ajo/lifecycle/sourceName": "Amazon Summer Sale",
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceId": "a3f2c1d4-6b7e-4f10-9c2a-0d1e2f3a4b5c",
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceVersionId": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f",
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceName": "Spring Promo - Loyalty DM",
   "https://ns.adobe.com/experience/ajo/lifecycle/action": "stopping",
   "https://ns.adobe.com/experience/ajo/lifecycle/actionStatus": "completed",
-  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration": {
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/eventType": "ocLifecycle",
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/eventSubType": "stopped",
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/triggerType": "user",
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/id": "oc-101",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/versionID": "ocv-101",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/name": "Amazon Summer Sale"
-    },
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/instance": {
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/executionMode": "production"
-    }
+  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle": {
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/type": "stopped",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/triggerType": "user",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/campaignID": "a3f2c1d4-6b7e-4f10-9c2a-0d1e2f3a4b5c",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/versionID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/name": "Spring Promo - Loyalty DM",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/version": "3"
   }
 }

@@ -1,45 +1,46 @@
 {
-  "@id": "evt-run-001-t2-postEvent",
-  "xdm:timestamp": "2026-12-03T04:31:01Z",
+  "@id": "9b2d6c7e-1f4a-4e8b-a5c3-7d9e0f1a2b3c:1203:postEvent:us-east",
+  "xdm:timestamp": "2026-11-10T08:00:47.310Z",
   "https://ns.adobe.com/experience/decisioning/propositions": [
     {
       "xdm:scopeDetails": {
-        "xdm:correlationID": "ocv-101.split1"
+        "xdm:correlationID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f.split"
       }
     }
   ],
-  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration": {
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/eventType": "ocTask",
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/eventSubType": "postEvent",
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/id": "oc-101",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/versionID": "ocv-101",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/name": "Amazon Summer Sale",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/version": "1"
+  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution": {
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/type": "postEvent",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/orchestratedCampaign": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/id": "a3f2c1d4-6b7e-4f10-9c2a-0d1e2f3a4b5c",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/versionID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": "Spring Promo - Loyalty DM",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/version": "3"
     },
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/instance": {
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/executionID": "run-001",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/batchInstanceID": "bi-run-001",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/executionMode": "production"
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/instance": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/executionID": "9b2d6c7e-1f4a-4e8b-a5c3-7d9e0f1a2b3c",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/batchInstanceID": "9b2d6c7e-1f4a-4e8b-a5c3-7d9e0f1a2b3c.split"
     },
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/activity": {
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/id": "split1",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/name": "Region Split",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/type": "split"
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/activity": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/id": "split",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": "Region Split",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/type": "split"
     },
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/task": {
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/id": "run-001-t2",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/status": "SUCCESS",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/startedAt": "2026-12-03T04:31:00Z",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/duration": 1200,
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/inputCount": 1000,
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/outputCount": 1000
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/task": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/id": "1203",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/status": "SUCCESS",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/startedAt": "2026-11-10T08:00:42.010Z",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/duration": 5300,
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/inputCount": 4200000,
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/outputCount": 1150000
     },
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/transition": {
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/name": "us-east",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/label": "US East",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/rowCount": 600,
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/targetActivityID": "email1"
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/transition": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": "us-east",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/label": "US East",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/rowCount": 650000,
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/targetActivityID": "email1"
+    },
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/debugInfo": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/requestID": "c0a8012e-7d3f-4b21-9e5a-44f0b1d2c3e4"
     }
   }
 }

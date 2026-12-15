@@ -1,0 +1,8 @@
+{
+  "xdm:userLoginDetails": {
+    "xdm:loginID": "testUser@example.com",
+    "xdm:loginType": "email",
+    "xdm:loginStatus": "authenticated",
+    "xdm:isLoggedOut": false
+  }
+}

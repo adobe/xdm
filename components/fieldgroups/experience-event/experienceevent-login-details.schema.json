@@ -1,0 +1,62 @@
+{
+  "meta:license": [
+    "Copyright 2026 Adobe Systems Incorporated. All rights reserved.",
+    "This work is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license",
+    "you may not use this file except in compliance with the License. You may obtain a copy",
+    "of the License at https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "$id": "https://ns.adobe.com/xdm/context/experienceevent-login-details",
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "title": "LoginDetails",
+  "type": "object",
+  "meta:extensible": true,
+  "meta:abstract": true,
+  "meta:tags": {
+    "industry": ["all"]
+  },
+  "meta:intendedToExtend": ["https://ns.adobe.com/xdm/context/experienceevent"],
+  "description": "Login and logout details for a user of a mobile application.",
+  "definitions": {
+    "login-details": {
+      "properties": {
+        "xdm:userLoginDetails": {
+          "title": "User Login Details",
+          "type": "object",
+          "description": "The user's login identifier, authentication method, login status, and logout state at the time of the event.",
+          "properties": {
+            "xdm:loginID": {
+              "title": "Login ID",
+              "type": "string",
+              "description": "The identifier used by the user to log in, such as a username or email address. This field does not designate a primary identity."
+            },
+            "xdm:loginType": {
+              "title": "Login Type",
+              "type": "string",
+              "description": "The authentication method used by the user, such as email or social login."
+            },
+            "xdm:loginStatus": {
+              "title": "Login Status",
+              "type": "string",
+              "description": "The user's login status at the time of the event, as reported by the application. This is independent of the isLoggedOut flag."
+            },
+            "xdm:isLoggedOut": {
+              "title": "Is Logged Out",
+              "type": "boolean",
+              "description": "Indicates whether the user is logged out at the time of the event. True means logged out; false means not logged out."
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "https://ns.adobe.com/xdm/common/extensible#/definitions/@context"
+    },
+    {
+      "$ref": "#/definitions/login-details"
+    }
+  ],
+  "meta:status": "experimental",
+  "meta:createdDate": "2026-12-15"
+}

@@ -1,6 +1,6 @@
 {
   "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution": {
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/type": "postEvent",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/eventSubType": "postEvent",
     "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/orchestratedCampaign": {
       "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/id": "a3f2c1d4-6b7e-4f10-9c2a-0d1e2f3a4b5c",
       "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/versionID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f",
@@ -21,8 +21,7 @@
       "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/status": "SUCCESS",
       "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/startedAt": "2026-11-10T08:00:42.010Z",
       "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/duration": 5300,
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/inputCount": 4200000,
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/outputCount": 1150000
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/inputCount": 4200000
     },
     "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/transition": {
       "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": "us-east",

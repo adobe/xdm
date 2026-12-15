@@ -9,7 +9,7 @@
   "$id": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationAuthoringLifecycle",
   "title": "Campaign Orchestration Authoring Lifecycle Field Group",
   "type": "object",
-  "description": "Flat field group for Orchestrated Campaign authoring and lifecycle events (published, paused, resumed, stopped, finished). Extends the XDM Summary Metrics class independently of step execution event fields.",
+  "description": "Field group for Orchestrated Campaign authoring and lifecycle events (published, paused, resumed, stopped, finished). Composes the existing AJO Lifecycle field group with campaign-level lifecycle subtype, trigger type, and version metadata, separate from node/task execution events.",
   "meta:intendedToExtend": ["https://ns.adobe.com/xdm/classes/summarymetrics"],
   "meta:extensible": true,
   "meta:abstract": true,
@@ -19,12 +19,12 @@
         "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle": {
           "title": "Campaign Orchestration Authoring Lifecycle",
           "type": "object",
-          "description": "Details of an Orchestrated Campaign authoring or lifecycle state transition event.",
+          "description": "Orchestrated Campaign-level authoring lifecycle metadata complementing the AJO Lifecycle field group.",
           "properties": {
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/type": {
-              "title": "Lifecycle Event Type",
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/eventSubType": {
+              "title": "Campaign Lifecycle Event Sub-Type",
               "type": "string",
-              "description": "Lifecycle state transition type for the Orchestrated Campaign.",
+              "description": "Campaign-level lifecycle state transition subtype for the Orchestrated Campaign.",
               "meta:enum": {
                 "published": "Published",
                 "paused": "Paused",
@@ -42,21 +42,6 @@
                 "system": "System"
               }
             },
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/campaignID": {
-              "title": "Orchestrated Campaign ID",
-              "type": "string",
-              "description": "Unique identifier of the Orchestrated Campaign."
-            },
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/versionID": {
-              "title": "Orchestrated Campaign Version ID",
-              "type": "string",
-              "description": "Identifier of the published version of the Orchestrated Campaign."
-            },
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/name": {
-              "title": "Orchestrated Campaign Name",
-              "type": "string",
-              "description": "Display name of the Orchestrated Campaign."
-            },
             "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/version": {
               "title": "Orchestrated Campaign Version",
               "type": "string",
@@ -68,6 +53,9 @@
     }
   },
   "allOf": [
+    {
+      "$ref": "https://ns.adobe.com/experience/ajo/lifecycle"
+    },
     {
       "$ref": "#/definitions/campaign-orchestration-authoring-lifecycle"
     }

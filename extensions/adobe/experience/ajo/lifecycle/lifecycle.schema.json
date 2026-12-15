@@ -12,8 +12,9 @@
   "meta:extensible": false,
   "meta:abstract": true,
   "meta:intendedToExtend": [
-    "https://ns.adobe.com/xdm/context/experienceevent", 
-    "https://ns.adobe.com/experience/journeyOrchestration/stepEvents/journeyStepEvent"
+    "https://ns.adobe.com/xdm/context/experienceevent",
+    "https://ns.adobe.com/experience/journeyOrchestration/stepEvents/journeyStepEvent",
+    "https://ns.adobe.com/xdm/classes/summarymetrics"
   ],
   "description": "A set of meta-data fields that describe lifecycle events related to AJO entities.",
   "definitions": {
@@ -50,8 +51,7 @@
           "description": "Human-readable name of the AJO entity."
         }
       },
-      "required": [
-      ]
+      "required": []
     }
   },
   "allOf": [
@@ -72,5 +72,3 @@
     }
   ]
 }
-
-

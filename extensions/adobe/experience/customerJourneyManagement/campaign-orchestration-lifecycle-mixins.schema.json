@@ -9,40 +9,13 @@
   "$id": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationLifecycle",
   "title": "Campaign Orchestration Lifecycle Field Group",
   "type": "object",
-  "description": "Field group for Orchestrated Campaign lifecycle events. Composes the existing AJO Lifecycle field group (action and actionStatus) with shared Orchestrated Campaign identifiers and lifecycle initiator metadata, separate from transition execution events.",
+  "description": "Field group for Orchestrated Campaign lifecycle events. Composes the existing AJO Lifecycle field group (action and actionStatus) with lifecycle initiator metadata, separate from transition execution events.",
   "meta:intendedToExtend": ["https://ns.adobe.com/xdm/classes/summarymetrics"],
   "meta:extensible": true,
   "meta:abstract": true,
   "definitions": {
     "campaign-orchestration-lifecycle": {
       "properties": {
-        "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
-          "title": "Orchestrated Campaign",
-          "type": "object",
-          "description": "Identifiers and metadata for the Orchestrated Campaign associated with the event.",
-          "properties": {
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/campaignID": {
-              "title": "Orchestrated Campaign ID",
-              "type": "string",
-              "description": "Unique identifier of the Orchestrated Campaign."
-            },
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/versionID": {
-              "title": "Orchestrated Campaign Version ID",
-              "type": "string",
-              "description": "Identifier of the published version of the Orchestrated Campaign."
-            },
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/name": {
-              "title": "Orchestrated Campaign Name",
-              "type": "string",
-              "description": "Display name of the Orchestrated Campaign."
-            },
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/version": {
-              "title": "Orchestrated Campaign Version",
-              "type": "string",
-              "description": "Version number of the Orchestrated Campaign."
-            }
-          }
-        },
         "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/lifecycle": {
           "title": "Campaign Orchestration Lifecycle",
           "type": "object",

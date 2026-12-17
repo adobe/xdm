@@ -87,11 +87,9 @@
               }
             },
             "xdm:status": {
-              "title": "HTTP Status",
+              "title": "CDN Status",
               "type": "integer",
-              "description": "HTTP response status code",
-              "minimum": 100,
-              "maximum": 599,
+              "description": "Raw status code reported by the CDN, including HTTP response codes and provider-specific or customer-defined non-HTTP codes",
               "meta:titleId": "cdn-requests-summary##xdm:status##title##97211",
               "meta:descriptionId": "cdn-requests-summary##xdm:status##description##29711"
             },

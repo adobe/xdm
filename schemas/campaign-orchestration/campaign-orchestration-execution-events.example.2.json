@@ -1,0 +1,26 @@
+{
+  "xdm:timestamp": "2026-11-10T08:10:02.400Z",
+  "xdm:eventType": "orchestratedCampaign.lifecycle",
+  "https://ns.adobe.com/experience/decisioning/propositions": [
+    {
+      "xdm:scopeDetails": {
+        "xdm:correlationID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f"
+      }
+    }
+  ],
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceType": "orchestratedCampaign",
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceId": "a3f2c1d4-6b7e-4f10-9c2a-0d1e2f3a4b5c",
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceVersionId": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f",
+  "https://ns.adobe.com/experience/ajo/lifecycle/sourceName": "Spring Promo - Loyalty DM",
+  "https://ns.adobe.com/experience/ajo/lifecycle/action": "stopping",
+  "https://ns.adobe.com/experience/ajo/lifecycle/actionStatus": "completed",
+  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/campaignID": "a3f2c1d4-6b7e-4f10-9c2a-0d1e2f3a4b5c",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/versionID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/name": "Spring Promo - Loyalty DM",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/version": "3"
+  },
+  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/lifecycle": {
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/lifecycle/initiatedBy": "user"
+  }
+}

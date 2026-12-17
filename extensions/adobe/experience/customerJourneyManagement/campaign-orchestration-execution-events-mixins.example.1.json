@@ -1,18 +1,17 @@
 {
+  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/campaignID": "a3f2c1d4-6b7e-4f10-9c2a-0d1e2f3a4b5c",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/versionID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/name": "Spring Promo - Loyalty DM",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/version": "3"
+  },
   "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution": {
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/orchestratedCampaign": {
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/id": "a3f2c1d4-6b7e-4f10-9c2a-0d1e2f3a4b5c",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/versionID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": "Spring Promo - Loyalty DM",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/version": "3"
-    },
     "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/instance": {
       "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/executionID": "9b2d6c7e-1f4a-4e8b-a5c3-7d9e0f1a2b3c",
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/batchInstanceID": "9b2d6c7e-1f4a-4e8b-a5c3-7d9e0f1a2b3c.split",
       "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/isSimulation": false
     },
     "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/activity": {
-      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/id": "split",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/activityID": "split",
       "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": "Region Split",
       "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/type": "split"
     },

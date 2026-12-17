@@ -9,45 +9,45 @@
   "$id": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationExecutionEventsFields",
   "title": "Campaign Orchestration Execution Events Field Group",
   "type": "object",
-  "description": "Field group for Orchestrated Campaign transition execution events (campaign metadata, execution instance, activity, outgoing transitions, and runtime diagnostics). Extends the XDM Summary Metrics class independently of campaign authoring lifecycle fields.",
+  "description": "Field group for Orchestrated Campaign transition execution events (campaign metadata, execution instance, activity, outgoing transitions, and runtime diagnostics). Extends the XDM Summary Metrics class independently of campaign lifecycle fields.",
   "meta:intendedToExtend": ["https://ns.adobe.com/xdm/classes/summarymetrics"],
   "meta:extensible": true,
   "meta:abstract": true,
   "definitions": {
     "campaign-orchestration-execution-events": {
       "properties": {
+        "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
+          "title": "Orchestrated Campaign",
+          "type": "object",
+          "description": "Identifiers and metadata for the Orchestrated Campaign associated with the event.",
+          "properties": {
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/campaignID": {
+              "title": "Orchestrated Campaign ID",
+              "type": "string",
+              "description": "Unique identifier of the Orchestrated Campaign."
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/versionID": {
+              "title": "Orchestrated Campaign Version ID",
+              "type": "string",
+              "description": "Identifier of the published version of the Orchestrated Campaign."
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/name": {
+              "title": "Orchestrated Campaign Name",
+              "type": "string",
+              "description": "Display name of the Orchestrated Campaign."
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/version": {
+              "title": "Orchestrated Campaign Version",
+              "type": "string",
+              "description": "Version number of the Orchestrated Campaign."
+            }
+          }
+        },
         "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution": {
           "title": "Campaign Orchestration Execution",
           "type": "object",
           "description": "Details of an Orchestrated Campaign transition execution event.",
           "properties": {
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/orchestratedCampaign": {
-              "title": "Orchestrated Campaign",
-              "type": "object",
-              "description": "Identifiers and metadata for the Orchestrated Campaign associated with the execution event.",
-              "properties": {
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/id": {
-                  "title": "Orchestrated Campaign ID",
-                  "type": "string",
-                  "description": "Unique identifier of the Orchestrated Campaign."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/versionID": {
-                  "title": "Orchestrated Campaign Version ID",
-                  "type": "string",
-                  "description": "Identifier of the published version of the Orchestrated Campaign."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": {
-                  "title": "Orchestrated Campaign Name",
-                  "type": "string",
-                  "description": "Display name of the Orchestrated Campaign."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/version": {
-                  "title": "Orchestrated Campaign Version",
-                  "type": "string",
-                  "description": "Version number of the Orchestrated Campaign."
-                }
-              }
-            },
             "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/instance": {
               "title": "Execution Instance",
               "type": "object",
@@ -57,11 +57,6 @@
                   "title": "Execution ID",
                   "type": "string",
                   "description": "Unique identifier for a single execution run of the Orchestrated Campaign."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/batchInstanceID": {
-                  "title": "Batch Instance ID",
-                  "type": "string",
-                  "description": "Identifier of the batch instance associated with the execution run."
                 },
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/isSimulation": {
                   "title": "Is Simulation",
@@ -75,7 +70,7 @@
               "type": "object",
               "description": "Metadata about the Orchestrated Campaign canvas activity emitting the event.",
               "properties": {
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/id": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/activityID": {
                   "title": "Activity ID",
                   "type": "string",
                   "description": "Identifier of the activity on the Orchestrated Campaign canvas."

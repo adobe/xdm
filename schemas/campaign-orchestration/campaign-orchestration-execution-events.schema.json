@@ -6,10 +6,10 @@
     "of the License at https://creativecommons.org/licenses/by/4.0/"
   ],
   "$schema": "http://json-schema.org/draft-06/schema#",
-  "$id": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationExecutionEvents",
+  "$id": "https://ns.adobe.com/xdm/schemas/campaign-orchestration-execution-events",
   "title": "Orchestrated Campaign Execution Events",
   "type": "object",
-  "description": "Default schema for Orchestrated Campaign authoring lifecycle and transition execution events. Composes the XDM Summary Metrics class with the Campaign Orchestration Authoring Lifecycle, Campaign Orchestration Execution Events, and Decisioning Proposition Interaction field groups.",
+  "description": "Default schema for Orchestrated Campaign lifecycle and transition execution events. Composes the XDM Summary Metrics class with the Campaign Orchestration Lifecycle, Campaign Orchestration Execution Events, and Decisioning Proposition Interaction field groups.",
   "meta:class": "https://ns.adobe.com/xdm/classes/summarymetrics",
   "meta:extensible": false,
   "meta:abstract": false,
@@ -18,7 +18,7 @@
       "$ref": "https://ns.adobe.com/xdm/classes/summarymetrics"
     },
     {
-      "$ref": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationAuthoringLifecycle"
+      "$ref": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationLifecycle"
     },
     {
       "$ref": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationExecutionEventsFields"

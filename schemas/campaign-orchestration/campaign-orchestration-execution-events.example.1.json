@@ -1,0 +1,37 @@
+{
+  "xdm:timestamp": "2026-11-10T08:00:47.310Z",
+  "xdm:eventType": "orchestratedCampaign.transition",
+  "https://ns.adobe.com/experience/decisioning/propositions": [
+    {
+      "xdm:scopeDetails": {
+        "xdm:correlationID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f.split"
+      }
+    }
+  ],
+  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/campaignID": "a3f2c1d4-6b7e-4f10-9c2a-0d1e2f3a4b5c",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/versionID": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/name": "Spring Promo - Loyalty DM",
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/version": "3"
+  },
+  "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution": {
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/instance": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/executionID": "9b2d6c7e-1f4a-4e8b-a5c3-7d9e0f1a2b3c",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/isSimulation": false
+    },
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/activity": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/activityID": "split",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": "Region Split",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/type": "split"
+    },
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/transition": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": "us-east",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/label": "US East",
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/rowCount": 650000,
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/targetActivityID": "email1"
+    },
+    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/debugInfo": {
+      "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/requestID": "c0a8012e-7d3f-4b21-9e5a-44f0b1d2c3e4"
+    }
+  }
+}

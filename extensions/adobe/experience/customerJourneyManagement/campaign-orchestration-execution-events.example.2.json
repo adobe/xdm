@@ -1,6 +1,6 @@
 {
-  "@id": "e7b90f12-3c4d-4a5b-8e6f-1a2b3c4d5e6f:lifecycle:stopped:0",
   "xdm:timestamp": "2026-11-10T08:10:02.400Z",
+  "xdm:eventType": "orchestratedCampaign.lifecycle",
   "https://ns.adobe.com/experience/decisioning/propositions": [
     {
       "xdm:scopeDetails": {
@@ -15,7 +15,6 @@
   "https://ns.adobe.com/experience/ajo/lifecycle/action": "stopping",
   "https://ns.adobe.com/experience/ajo/lifecycle/actionStatus": "completed",
   "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle": {
-    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/eventSubType": "stopped",
     "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/triggerType": "user",
     "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/version": "3"
   }

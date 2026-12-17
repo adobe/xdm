@@ -9,7 +9,7 @@
   "$id": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationAuthoringLifecycle",
   "title": "Campaign Orchestration Authoring Lifecycle Field Group",
   "type": "object",
-  "description": "Field group for Orchestrated Campaign authoring and lifecycle events (published, paused, resumed, stopped, finished). Composes the existing AJO Lifecycle field group with campaign-level lifecycle subtype, trigger type, and version metadata, separate from node/task execution events.",
+  "description": "Field group for Orchestrated Campaign authoring and lifecycle events. Composes the existing AJO Lifecycle field group (action and actionStatus) with campaign-level trigger type and version metadata, separate from transition execution events.",
   "meta:intendedToExtend": ["https://ns.adobe.com/xdm/classes/summarymetrics"],
   "meta:extensible": true,
   "meta:abstract": true,
@@ -21,18 +21,6 @@
           "type": "object",
           "description": "Orchestrated Campaign-level authoring lifecycle metadata complementing the AJO Lifecycle field group.",
           "properties": {
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/eventSubType": {
-              "title": "Campaign Lifecycle Event Sub-Type",
-              "type": "string",
-              "description": "Campaign-level lifecycle state transition subtype for the Orchestrated Campaign.",
-              "meta:enum": {
-                "published": "Published",
-                "paused": "Paused",
-                "resumed": "Resumed",
-                "stopped": "Stopped",
-                "finished": "Finished"
-              }
-            },
             "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/authoringLifecycle/triggerType": {
               "title": "Trigger Type",
               "type": "string",

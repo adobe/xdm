@@ -9,7 +9,7 @@
   "$id": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationExecutionEventsFields",
   "title": "Campaign Orchestration Execution Events Field Group",
   "type": "object",
-  "description": "Field group for Orchestrated Campaign step and task execution events (activity, task metrics, outgoing transitions, and runtime diagnostics). Extends the XDM Summary Metrics class independently of campaign authoring lifecycle fields.",
+  "description": "Field group for Orchestrated Campaign transition execution events (campaign metadata, execution instance, activity, outgoing transitions, and runtime diagnostics). Extends the XDM Summary Metrics class independently of campaign authoring lifecycle fields.",
   "meta:intendedToExtend": ["https://ns.adobe.com/xdm/classes/summarymetrics"],
   "meta:extensible": true,
   "meta:abstract": true,
@@ -19,23 +19,8 @@
         "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution": {
           "title": "Campaign Orchestration Execution",
           "type": "object",
-          "description": "Details of an Orchestrated Campaign step or task execution event.",
+          "description": "Details of an Orchestrated Campaign transition execution event.",
           "properties": {
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/eventSubType": {
-              "title": "Node Execution Event Sub-Type",
-              "type": "string",
-              "description": "Node/task-level execution stage subtype for an Orchestrated Campaign activity event.",
-              "meta:enum": {
-                "init": "Task initialized",
-                "call": "Task call started",
-                "recall": "Task recall started",
-                "schedule": "Task scheduled",
-                "postEvent": "Outgoing transition emitted",
-                "complete": "Task completed",
-                "abort": "Task aborted",
-                "timeout": "Task timed out"
-              }
-            },
             "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/orchestratedCampaign": {
               "title": "Orchestrated Campaign",
               "type": "object",
@@ -77,6 +62,11 @@
                   "title": "Batch Instance ID",
                   "type": "string",
                   "description": "Identifier of the batch instance associated with the execution run."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/isSimulation": {
+                  "title": "Is Simulation",
+                  "type": "boolean",
+                  "description": "Indicates whether the execution run was triggered in simulation (test) mode."
                 }
               }
             },
@@ -99,87 +89,6 @@
                   "title": "Activity Type",
                   "type": "string",
                   "description": "Type of the activity, for example readAEPAudience, saveDCGroup, split or ajoEmailCampaign."
-                }
-              }
-            },
-            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/task": {
-              "title": "Task",
-              "type": "object",
-              "description": "Runtime execution metrics and status for the task executing the activity.",
-              "properties": {
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/id": {
-                  "title": "Task ID",
-                  "type": "string",
-                  "description": "Unique identifier of the task execution."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/status": {
-                  "title": "Task Status",
-                  "type": "string",
-                  "description": "Execution status of the task.",
-                  "meta:enum": {
-                    "SUCCESS": "Success",
-                    "PENDING": "Pending",
-                    "FAILED": "Failed",
-                    "ABORTED": "Aborted",
-                    "SCHEDULED": "Scheduled",
-                    "TIMEOUT": "Timeout"
-                  }
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/startedAt": {
-                  "title": "Task Started At",
-                  "type": "string",
-                  "format": "date-time",
-                  "description": "Timestamp when the task execution started."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/duration": {
-                  "title": "Task Duration",
-                  "type": "integer",
-                  "meta:xdmType": "long",
-                  "description": "Duration of the task execution in milliseconds."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/iteration": {
-                  "title": "Task Iteration",
-                  "type": "integer",
-                  "description": "Iteration or attempt number of the task execution."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/pendingReason": {
-                  "title": "Pending Reason",
-                  "type": "string",
-                  "description": "Reason why the task is in a pending state."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/nextScheduleAt": {
-                  "title": "Next Schedule At",
-                  "type": "string",
-                  "format": "date-time",
-                  "description": "Timestamp for the next scheduled execution of the task."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/abortReason": {
-                  "title": "Abort Reason",
-                  "type": "string",
-                  "description": "Reason why the task execution was aborted."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/inputCount": {
-                  "title": "Input Count",
-                  "type": "integer",
-                  "meta:xdmType": "long",
-                  "description": "Number of records entering the task."
-                },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/error": {
-                  "title": "Task Error",
-                  "type": "object",
-                  "description": "Error details if the task execution failed.",
-                  "properties": {
-                    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/code": {
-                      "title": "Error Code",
-                      "type": "string",
-                      "description": "Error code returned by the task execution."
-                    },
-                    "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/message": {
-                      "title": "Error Message",
-                      "type": "string",
-                      "description": "Human-readable error message describing the task failure."
-                    }
-                  }
                 }
               }
             },

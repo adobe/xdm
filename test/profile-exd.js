@@ -11,7 +11,7 @@ const schema = readJson(
 const example = readJson(
   "extensions/adobe/experience/decisioning/profile-exd.example.1.json"
 );
-const requestId = "https://ns.adobe.com/experience/decisioning/exdRequestId";
+const requestId = "https://ns.adobe.com/experience/decisioning/exdRequestID";
 const timestamp = "https://ns.adobe.com/experience/decisioning/timestamp";
 
 describe("ExD profile snapshot metadata", () => {

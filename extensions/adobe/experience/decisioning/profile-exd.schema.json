@@ -17,7 +17,7 @@
     "profile-exd": {
       "type": "object",
       "properties": {
-        "https://ns.adobe.com/experience/decisioning/exdRequestId": {
+        "https://ns.adobe.com/experience/decisioning/exdRequestID": {
           "title": "ExD Request Identifier",
           "description": "The identifier of the decision execution associated with this profile snapshot. This value matches the request identifier in the corresponding decision record.",
           "type": "string"

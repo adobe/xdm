@@ -8,14 +8,14 @@ The properties appear in Experience Platform's XED representation as:
 {
   "_experience": {
     "decisioning": {
-      "exdRequestId": "exd-request-example-001",
+      "exdRequestID": "exd-request-example-001",
       "timestamp": "2026-11-30T18:00:00.000Z"
     }
   }
 }
 ```
 
-`exdRequestId` joins the snapshot to its decision record. Preserve this spelling; it does not rename the existing proposition-interaction field `exdRequestID`.
+`exdRequestID` joins the snapshot to its decision record. Its name and casing match the existing proposition-interaction field `exdRequestID`.
 
 `timestamp` is an ISO 8601 date-time string containing the associated decision's timestamp, not the snapshot capture or ingestion time.
 

@@ -1,0 +1,67 @@
+# ExD Decision Record
+
+This field group extends XDM ExperienceEvent with a retrospective record of one ExD decision request. Each event records the correlation identifiers supplied by the caller, the bounded request context, the per-offer-item selection and disqualification results for every evaluated decision policy and selection strategy, and the pruned Edge Lookup Service (ELS) values supplied to evaluation.
+
+The properties appear in Experience Platform's XED representation as:
+
+```json
+{
+  "_experience": {
+    "decisioning": {
+      "decisionRecord": {
+        "exdRequestID": "exd-request-example-001",
+        "decisionPolicyIDs": ["policy-example-001"],
+        "correlationIDs": { "campaignID": "campaign-example-001" },
+        "contextData": { "json": "{\"action\":{\"channel\":\"email\"}}" },
+        "decisionDetails": {
+          "policyResults": [
+            {
+              "decisionPolicyID": "policy-example-001",
+              "selectionStrategyResults": [
+                {
+                  "selectionStrategyID": "strategy-example-001",
+                  "offerItemResults": [
+                    {
+                      "offerItemID": "offer-silver-reward",
+                      "result": "selected",
+                      "elsReferences": [{ "snapshotID": "els-snapshot-001" }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "elsData": {
+          "fetchStatus": "success",
+          "records": [
+            {
+              "snapshotID": "els-snapshot-001",
+              "datasetID": "675b68de81b1c92ab9534d86",
+              "lookupStatus": "found"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+The event's `timestamp` is the decision time, not the write or ingestion time.
+
+`exdRequestID` is the only required property. It joins the decision record to the separate decision profile snapshot (`_experience.decisioning.exdRequestID` on the profile snapshot) and to proposition interaction events. All other properties are optional so that a record is not rejected when a detail is unavailable.
+
+The decision record contains no profile identity or profile attributes. Profile identity and the pruned profile attributes used by the decision belong in the separate decision profile snapshot. The ExperienceEvent class includes `identityMap`; a decision record writer must leave it empty.
+
+`contextData.json` and `elsData.records[].attributesJSON` are JSON values serialized as strings, so tenant-defined paths and value types are preserved without adding them to the schema. The keys of `attributesJSON` identify the ELS attributes captured for the decision.
+
+Each ELS record is stored once per decision and is referenced from the offer item results that used it through `elsReferences[].snapshotID`. `fetchedAt` is the time the decisioning service captured the record, not an ELS source version.
+
+`disqualificationReason.type` identifies which of the other reason properties apply:
+
+- `eligibilityRule`: `eligibilityRuleID`, `eligibilityRuleEtag`
+- `frequencyCap`: `configIndex`, `counterID`, `counterValue`, `limit`, `event`, `placement`
+- `decisionPolicyItemCountLimit`: `itemCount`
+
+`result`, `component`, `stage`, `ranking.type`, `disqualificationReason.type`, `fetchStatus`, and `lookupStatus` are open enumerations: the documented values are known, and further values may be added.

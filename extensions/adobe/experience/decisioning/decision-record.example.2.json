@@ -1,0 +1,80 @@
+{
+  "https://ns.adobe.com/experience/decisioning/decisionRecord": {
+    "xdm:exdRequestID": "exd-request-example-002",
+    "xdm:decisionPolicyIDs": ["policy-example-002"],
+    "xdm:decisionDetails": {
+      "xdm:policyResults": [
+        {
+          "xdm:decisionPolicyID": "policy-example-002",
+          "xdm:decisionPolicyIndex": 0,
+          "xdm:itemCount": 1,
+          "xdm:selectionStrategyResults": [
+            {
+              "xdm:selectionStrategyID": "strategy-example-002",
+              "xdm:ranking": {
+                "xdm:type": "formula",
+                "xdm:entityID": "ranking-formula-example-002",
+                "xdm:etag": "etag-ranking-v1"
+              },
+              "xdm:offerItemResults": [
+                {
+                  "xdm:offerItemID": "offer-ride-space-mountain",
+                  "xdm:offerItemEtag": "etag-offer-ride-v2",
+                  "xdm:result": "selected",
+                  "xdm:component": "hds",
+                  "xdm:stage": "finalSelection",
+                  "xdm:rankingScore": 75,
+                  "xdm:rank": 1,
+                  "xdm:elsReferences": [
+                    {
+                      "xdm:snapshotID": "els-snapshot-001"
+                    }
+                  ]
+                },
+                {
+                  "xdm:offerItemID": "offer-ride-unmapped",
+                  "xdm:offerItemEtag": "etag-offer-unmapped-v1",
+                  "xdm:result": "disqualified",
+                  "xdm:component": "hds",
+                  "xdm:stage": "eligibility",
+                  "xdm:disqualificationReason": {
+                    "xdm:type": "eligibilityRule",
+                    "xdm:eligibilityRuleID": "rule-short-wait",
+                    "xdm:eligibilityRuleEtag": "etag-rule-short-wait-v3"
+                  },
+                  "xdm:elsReferences": [
+                    {
+                      "xdm:snapshotID": "els-snapshot-002"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "xdm:elsData": {
+      "xdm:fetchStatus": "success",
+      "xdm:records": [
+        {
+          "xdm:snapshotID": "els-snapshot-001",
+          "xdm:datasetID": "675b68de81b1c92ab9534d86",
+          "xdm:lookupKey": "space-mountain",
+          "xdm:lookupStatus": "found",
+          "xdm:fetchedAt": "2026-11-30T18:00:00.000Z",
+          "xdm:attributesJSON": "{\"_cjmstage\":{\"ride_wait_time\":25}}",
+          "xdm:isComplete": true
+        },
+        {
+          "xdm:snapshotID": "els-snapshot-002",
+          "xdm:datasetID": "675b68de81b1c92ab9534d86",
+          "xdm:lookupKey": "null",
+          "xdm:lookupStatus": "notFound",
+          "xdm:fetchedAt": "2026-11-30T18:00:00.000Z",
+          "xdm:isComplete": true
+        }
+      ]
+    }
+  }
+}

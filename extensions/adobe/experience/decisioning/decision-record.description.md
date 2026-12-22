@@ -54,7 +54,9 @@ The event's `timestamp` is the decision time, not the write or ingestion time.
 
 Decision record writers must exclude profile identities and profile attributes, including from `contextData.json`, `elsData.records[].lookupKey`, and `elsData.records[].attributesJSON`. This is a producer obligation, not a guarantee enforced by the schema: opaque strings, including serialized JSON, can carry identities and profile attributes. Profile identity and the pruned profile attributes used by the decision belong in the separate decision profile snapshot. The ExperienceEvent class includes `identityMap`; a decision record writer must leave it empty.
 
-`contextData.json` and `elsData.records[].attributesJSON` are JSON values serialized as strings, so tenant-defined paths and value types are preserved without adding them to the schema. The keys of `attributesJSON` identify the ELS attributes captured for the decision.
+`contextData.json` and `elsData.records[].attributesJSON` are JSON values serialized as strings, so tenant-defined paths and value types are preserved without adding them to the schema. Decision record writers prune and size-bound `contextData.json` and `attributesJSON` and set `isComplete` to `false` when ELS capture is incomplete; the schema does not enforce a size limit.
+
+`elsData.records[].capturedAttributePaths` lists the ELS attributes referenced by the decision for the record as JSON Pointer paths relative to the record, such as `/_cjmstage/ride_wait_time`. When `lookupStatus` is `found` and `isComplete` is `true`, a listed path that is absent from `attributesJSON` was missing in the source record, and a listed path whose value is `null` was `null`. When the lookup did not succeed or `isComplete` is `false`, an absent value does not show that the value was missing in the source record.
 
 Each ELS record is stored once per decision and is referenced from the offer item results that used it through `elsReferences[].snapshotID`. `fetchedAt` is the time the decisioning service captured the record, not an ELS source version.
 

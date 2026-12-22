@@ -349,15 +349,23 @@
                         "description": "The time at which the decisioning service captured the record. This is not a version of the Edge Lookup Service source record.",
                         "format": "date-time"
                       },
+                      "xdm:capturedAttributePaths": {
+                        "title": "Captured Attribute Paths",
+                        "type": "array",
+                        "description": "The paths of the Edge Lookup Service attributes referenced by the decision for this record, in JSON Pointer form relative to the record, such as /_cjmstage/ride_wait_time. When lookupStatus is found and isComplete is true, a listed path that is absent from attributesJSON was missing in the source record, and a listed path whose value in attributesJSON is null was null. Otherwise, a value absent from attributesJSON does not show that it was missing in the source record.",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
                       "xdm:attributesJSON": {
                         "title": "Attributes JSON",
                         "type": "string",
-                        "description": "The Edge Lookup Service record values captured for this decision, serialized as a JSON string. Its keys identify the captured attributes by their original paths, and value types are preserved."
+                        "description": "The Edge Lookup Service record values captured for this decision, serialized as a JSON string. Values keep their original paths, JSON value types, and array and object structure. capturedAttributePaths identifies the referenced attributes and distinguishes missing values from null values."
                       },
                       "xdm:isComplete": {
                         "title": "Is Complete",
                         "type": "boolean",
-                        "description": "Indicates whether all attributes referenced by the decision were captured for this record."
+                        "description": "Indicates whether all attributes referenced by the decision were captured for this record. False when capture was incomplete, for example because values were truncated to bound the record size."
                       }
                     }
                   }

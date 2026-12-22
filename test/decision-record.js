@@ -33,6 +33,32 @@ const toEvent = example => ({
   ...JSON.parse(JSON.stringify(example))
 });
 
+// JSON Schema cannot express that snapshot IDs are unique and that references resolve.
+const assertElsReferencesResolve = example => {
+  const record = example[decisionRecord];
+  const snapshotIDs = ((record["xdm:elsData"] || {})["xdm:records"] || []).map(
+    els => els["xdm:snapshotID"]
+  );
+  assert.strictEqual(
+    new Set(snapshotIDs).size,
+    snapshotIDs.length,
+    "Duplicate ELS snapshot ID"
+  );
+  ((record["xdm:decisionDetails"] || {})["xdm:policyResults"] || []).forEach(
+    policy =>
+      (policy["xdm:selectionStrategyResults"] || []).forEach(strategy =>
+        (strategy["xdm:offerItemResults"] || []).forEach(item =>
+          (item["xdm:elsReferences"] || []).forEach(reference =>
+            assert(
+              snapshotIDs.includes(reference["xdm:snapshotID"]),
+              "Unresolved ELS snapshot ID: " + reference["xdm:snapshotID"]
+            )
+          )
+        )
+      )
+  );
+};
+
 describe("ExD decision record", () => {
   const ajv = new Ajv({ allErrors: true });
   [
@@ -62,6 +88,45 @@ describe("ExD decision record", () => {
         ajv.errorsText(validate.errors)
       );
     });
+
+    it("resolves ELS references to unique records in example " + (index + 1), () => {
+      assertElsReferencesResolve(example);
+    });
+  });
+
+  it("detects unresolved ELS references and duplicate snapshot IDs", () => {
+    const unresolved = JSON.parse(JSON.stringify(examples[1]));
+    unresolved[decisionRecord]["xdm:decisionDetails"]["xdm:policyResults"][0][
+      "xdm:selectionStrategyResults"
+    ][0]["xdm:offerItemResults"][1]["xdm:elsReferences"][0]["xdm:snapshotID"] =
+      "els-snapshot-999";
+    assert.throws(
+      () => assertElsReferencesResolve(unresolved),
+      /Unresolved ELS snapshot ID/
+    );
+
+    const duplicate = JSON.parse(JSON.stringify(examples[1]));
+    duplicate[decisionRecord]["xdm:elsData"]["xdm:records"][1][
+      "xdm:snapshotID"
+    ] = "els-snapshot-001";
+    assert.throws(
+      () => assertElsReferencesResolve(duplicate),
+      /Duplicate ELS snapshot ID/
+    );
+  });
+
+  it("rejects captured attribute paths that are not an array of strings", () => {
+    const notArray = toEvent(examples[1]);
+    notArray[decisionRecord]["xdm:elsData"]["xdm:records"][0][
+      "xdm:capturedAttributePaths"
+    ] = "/_cjmstage/ride_wait_time";
+    assert.strictEqual(validate(notArray), false);
+
+    const notString = toEvent(examples[1]);
+    notString[decisionRecord]["xdm:elsData"]["xdm:records"][0][
+      "xdm:capturedAttributePaths"
+    ] = [{ path: "/_cjmstage/ride_wait_time" }];
+    assert.strictEqual(validate(notString), false);
   });
 
   it("detects unknown and miscased keys even when AJV accepts them", () => {

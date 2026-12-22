@@ -13,6 +13,20 @@ const examples = [1, 2].map(n =>
 const decisionRecord =
   "https://ns.adobe.com/experience/decisioning/decisionRecord";
 
+const assertDefinedKeys = (value, definition) => {
+  if (Array.isArray(value)) {
+    value.forEach(item => assertDefinedKeys(item, definition.items));
+  } else if (value !== null && typeof value === "object") {
+    Object.keys(value).forEach(key => {
+      assert(
+        Object.prototype.hasOwnProperty.call(definition.properties || {}, key),
+        "Undefined example property: " + key
+      );
+      assertDefinedKeys(value[key], definition.properties[key]);
+    });
+  }
+};
+
 const toEvent = example => ({
   "@id": "ae8bf67b-a514-4884-9a7c-f6993dd9a63f",
   "xdm:timestamp": "2026-11-14T00:40:00.000Z",
@@ -37,11 +51,39 @@ describe("ExD decision record", () => {
   });
 
   examples.forEach((example, index) => {
+    it("uses only schema-defined keys in example " + (index + 1), () => {
+      assertDefinedKeys(example, schema.definitions["decision-record"]);
+    });
+
     it("validates example " + (index + 1) + " in a composed event", () => {
       assert.strictEqual(
         validate(toEvent(example)),
         true,
         ajv.errorsText(validate.errors)
+      );
+    });
+  });
+
+  it("detects unknown and miscased keys even when AJV accepts them", () => {
+    const miscased = JSON.parse(JSON.stringify(examples[0]));
+    miscased[decisionRecord]["xdm:exdRequestId"] =
+      miscased[decisionRecord]["xdm:exdRequestID"];
+    const nested = JSON.parse(JSON.stringify(examples[0]));
+    nested[decisionRecord]["xdm:decisionDetails"]["xdm:policyResults"][0][
+      "xdm:unknownProperty"
+    ] = "unexpected";
+    const unknown = JSON.parse(JSON.stringify(examples[0]));
+    unknown["xdm:unknownProperty"] = "unexpected";
+
+    [miscased, nested, unknown].forEach(example => {
+      assert.strictEqual(
+        validate(toEvent(example)),
+        true,
+        ajv.errorsText(validate.errors)
+      );
+      assert.throws(
+        () => assertDefinedKeys(example, schema.definitions["decision-record"]),
+        /Undefined example property/
       );
     });
   });

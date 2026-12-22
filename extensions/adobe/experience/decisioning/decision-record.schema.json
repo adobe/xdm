@@ -8,7 +8,7 @@
   "$id": "https://ns.adobe.com/experience/decisioning/decision-record",
   "$schema": "http://json-schema.org/draft-06/schema#",
   "title": "ExD Decision Record",
-  "description": "Captures a retrospective record of one ExD decision: correlation identifiers, bounded context, per-offer-item selection and disqualification results, and pruned Edge Lookup Service values. Contains no profile identity or profile attributes; join to the decision profile snapshot by exdRequestID.",
+  "description": "Captures a retrospective record of one ExD decision: correlation identifiers, bounded context, per-offer-item selection and disqualification results, and pruned Edge Lookup Service values. Writers must exclude profile identities and profile attributes, including from contextData.json, elsData.records[].lookupKey, and elsData.records[].attributesJSON; this producer obligation is not enforced by the schema. Join to the decision profile snapshot by exdRequestID.",
   "type": "object",
   "meta:extensible": true,
   "meta:abstract": true,

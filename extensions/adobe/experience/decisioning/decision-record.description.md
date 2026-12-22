@@ -52,7 +52,7 @@ The event's `timestamp` is the decision time, not the write or ingestion time.
 
 `exdRequestID` is the only required property. It joins the decision record to the separate decision profile snapshot (`_experience.decisioning.exdRequestID` on the profile snapshot) and to proposition interaction events. All other properties are optional so that a record is not rejected when a detail is unavailable.
 
-The decision record contains no profile identity or profile attributes. Profile identity and the pruned profile attributes used by the decision belong in the separate decision profile snapshot. The ExperienceEvent class includes `identityMap`; a decision record writer must leave it empty.
+Decision record writers must exclude profile identities and profile attributes, including from `contextData.json`, `elsData.records[].lookupKey`, and `elsData.records[].attributesJSON`. This is a producer obligation, not a guarantee enforced by the schema: opaque strings, including serialized JSON, can carry identities and profile attributes. Profile identity and the pruned profile attributes used by the decision belong in the separate decision profile snapshot. The ExperienceEvent class includes `identityMap`; a decision record writer must leave it empty.
 
 `contextData.json` and `elsData.records[].attributesJSON` are JSON values serialized as strings, so tenant-defined paths and value types are preserved without adding them to the schema. The keys of `attributesJSON` identify the ELS attributes captured for the decision.
 

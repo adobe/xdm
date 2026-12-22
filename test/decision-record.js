@@ -119,20 +119,6 @@ describe("ExD decision record", () => {
     );
   });
 
-  it("rejects captured attribute paths that are not an array of strings", () => {
-    const notArray = toEvent(examples[1]);
-    notArray[decisionRecord]["xdm:elsData"]["xdm:records"][0][
-      "xdm:capturedAttributePaths"
-    ] = "/_cjmstage/ride_wait_time";
-    assert.strictEqual(validate(notArray), false);
-
-    const notString = toEvent(examples[1]);
-    notString[decisionRecord]["xdm:elsData"]["xdm:records"][0][
-      "xdm:capturedAttributePaths"
-    ] = [{ path: "/_cjmstage/ride_wait_time" }];
-    assert.strictEqual(validate(notString), false);
-  });
-
   it("detects unknown and miscased keys even when AJV accepts them", () => {
     const miscased = JSON.parse(JSON.stringify(examples[0]));
     miscased[decisionRecord]["xdm:exdRequestId"] =

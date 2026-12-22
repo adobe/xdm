@@ -63,7 +63,6 @@
           "xdm:lookupKey": "space-mountain",
           "xdm:lookupStatus": "found",
           "xdm:fetchedAt": "2026-11-30T18:00:00.000Z",
-          "xdm:capturedAttributePaths": ["/_cjmstage/ride_wait_time"],
           "xdm:attributesJSON": "{\"_cjmstage\":{\"ride_wait_time\":25}}",
           "xdm:isComplete": true
         },
@@ -73,7 +72,6 @@
           "xdm:lookupKey": "null",
           "xdm:lookupStatus": "notFound",
           "xdm:fetchedAt": "2026-11-30T18:00:00.000Z",
-          "xdm:capturedAttributePaths": ["/_cjmstage/ride_wait_time"],
           "xdm:isComplete": true
         }
       ]

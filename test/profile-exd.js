@@ -13,6 +13,17 @@ const example = readJson(
 );
 const requestId = "https://ns.adobe.com/experience/decisioning/exdRequestID";
 const timestamp = "https://ns.adobe.com/experience/decisioning/timestamp";
+const assertDefinedKeys = profile => {
+  Object.keys(profile).forEach(key => {
+    assert(
+      Object.prototype.hasOwnProperty.call(
+        schema.definitions["profile-exd"].properties,
+        key
+      ),
+      "Undefined example property: " + key
+    );
+  });
+};
 
 describe("ExD profile snapshot metadata", () => {
   const ajv = new Ajv({ allErrors: true });
@@ -32,6 +43,42 @@ describe("ExD profile snapshot metadata", () => {
       { $ref: "https://ns.adobe.com/xdm/mixins/profile-consents" },
       { $ref: schema.$id }
     ]
+  });
+
+  it("uses only schema-defined example keys with the event-side request casing", () => {
+    const eventSchema = readJson(
+      "extensions/adobe/experience/decisioning/experienceevent-proposition-interaction.schema.json"
+    );
+    assert(
+      Object.prototype.hasOwnProperty.call(
+        eventSchema.definitions["decisioning-experienceevent-all"].properties,
+        requestId
+      )
+    );
+    assert.deepStrictEqual(
+      Object.keys(schema.definitions["profile-exd"].properties).sort(),
+      [requestId, timestamp].sort()
+    );
+    assertDefinedKeys(example);
+  });
+
+  it("detects unknown and miscased keys even when AJV accepts them", () => {
+    const miscased = { ...example };
+    miscased["https://ns.adobe.com/experience/decisioning/exdRequestId"] =
+      miscased[requestId];
+    delete miscased[requestId];
+    const unknown = { ...example, "xdm:unknownProperty": "unexpected" };
+    [miscased, unknown].forEach(profile => {
+      assert.strictEqual(
+        validate(profile),
+        true,
+        ajv.errorsText(validate.errors)
+      );
+      assert.throws(
+        () => assertDefinedKeys(profile),
+        /Undefined example property/
+      );
+    });
   });
 
   it("validates the example in a composed profile schema", () => {

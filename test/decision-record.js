@@ -44,18 +44,19 @@ const assertElsReferencesResolve = example => {
     snapshotIDs.length,
     "Duplicate ELS snapshot ID"
   );
-  ((record["xdm:decisionDetails"] || {})["xdm:policyResults"] || []).forEach(
-    policy =>
-      (policy["xdm:selectionStrategyResults"] || []).forEach(strategy =>
-        (strategy["xdm:offerItemResults"] || []).forEach(item =>
-          (item["xdm:elsReferences"] || []).forEach(reference =>
-            assert(
-              snapshotIDs.includes(reference["xdm:snapshotID"]),
-              "Unresolved ELS snapshot ID: " + reference["xdm:snapshotID"]
-            )
+  (
+    (record["xdm:decisionDetails"] || {})["xdm:policyResults"] || []
+  ).forEach(policy =>
+    (policy["xdm:selectionStrategyResults"] || []).forEach(strategy =>
+      (strategy["xdm:offerItemResults"] || []).forEach(item =>
+        (item["xdm:elsReferences"] || []).forEach(reference =>
+          assert(
+            snapshotIDs.includes(reference["xdm:snapshotID"]),
+            "Unresolved ELS snapshot ID: " + reference["xdm:snapshotID"]
           )
         )
       )
+    )
   );
 };
 
@@ -89,9 +90,12 @@ describe("ExD decision record", () => {
       );
     });
 
-    it("resolves ELS references to unique records in example " + (index + 1), () => {
-      assertElsReferencesResolve(example);
-    });
+    it(
+      "resolves ELS references to unique records in example " + (index + 1),
+      () => {
+        assertElsReferencesResolve(example);
+      }
+    );
   });
 
   it("detects unresolved ELS references and duplicate snapshot IDs", () => {

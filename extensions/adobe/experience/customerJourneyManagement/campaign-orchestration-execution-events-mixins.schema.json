@@ -112,6 +112,12 @@
                   "title": "Target Activity ID",
                   "type": "string",
                   "description": "Identifier of the destination activity for this outgoing transition."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/duration": {
+                  "title": "Transition Duration",
+                  "type": "integer",
+                  "meta:xdmType": "long",
+                  "description": "Duration of the transition in milliseconds."
                 }
               }
             },

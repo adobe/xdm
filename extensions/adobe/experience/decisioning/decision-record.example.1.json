@@ -1,0 +1,87 @@
+{
+  "https://ns.adobe.com/experience/decisioning/decisionRecord": {
+    "xdm:exdRequestID": "exd-request-example-001",
+    "xdm:decisionPolicyIDs": ["policy-example-001"],
+    "xdm:correlationIDs": {
+      "xdm:campaignID": "campaign-example-001",
+      "xdm:campaignVersionID": "campaign-version-example-003",
+      "xdm:journeyID": "journey-example-001",
+      "xdm:journeyVersionID": "journey-version-example-002",
+      "xdm:messageID": "message-example-001"
+    },
+    "xdm:contextData": {
+      "xdm:json": "{\"journey\":{\"event\":{\"type\":\"purchase\",\"commerce\":{\"order\":{\"priceTotal\":120,\"currencyCode\":\"USD\"}}},\"action\":{\"channel\":\"email\"}}}"
+    },
+    "xdm:decisionDetails": {
+      "xdm:policyResults": [
+        {
+          "xdm:decisionPolicyID": "policy-example-001",
+          "xdm:decisionPolicyIndex": 0,
+          "xdm:itemCount": 1,
+          "xdm:selectionStrategyResults": [
+            {
+              "xdm:selectionStrategyID": "strategy-example-001",
+              "xdm:ranking": {
+                "xdm:type": "formula",
+                "xdm:entityID": "ranking-formula-example-001",
+                "xdm:etag": "etag-ranking-v4"
+              },
+              "xdm:offerItemResults": [
+                {
+                  "xdm:offerItemID": "offer-silver-reward",
+                  "xdm:offerItemEtag": "etag-offer-silver-v3",
+                  "xdm:result": "selected",
+                  "xdm:component": "hds",
+                  "xdm:stage": "finalSelection",
+                  "xdm:rankingScore": 98.5,
+                  "xdm:rank": 1
+                },
+                {
+                  "xdm:offerItemID": "offer-gold-reward",
+                  "xdm:offerItemEtag": "etag-offer-gold-v2",
+                  "xdm:result": "disqualified",
+                  "xdm:component": "hds",
+                  "xdm:stage": "eligibility",
+                  "xdm:disqualificationReason": {
+                    "xdm:type": "eligibilityRule",
+                    "xdm:eligibilityRuleID": "rule-gold-us",
+                    "xdm:eligibilityRuleEtag": "etag-rule-gold-us-v5"
+                  }
+                },
+                {
+                  "xdm:offerItemID": "offer-monthly-promotion",
+                  "xdm:offerItemEtag": "etag-offer-monthly-v6",
+                  "xdm:result": "disqualified",
+                  "xdm:component": "hds",
+                  "xdm:stage": "frequencyCapping",
+                  "xdm:disqualificationReason": {
+                    "xdm:type": "frequencyCap",
+                    "xdm:configIndex": 1,
+                    "xdm:counterID": "counter-example-001",
+                    "xdm:counterValue": 10,
+                    "xdm:limit": 10,
+                    "xdm:event": "decisioning",
+                    "xdm:placement": "email_body"
+                  }
+                },
+                {
+                  "xdm:offerItemID": "offer-standard-reward",
+                  "xdm:offerItemEtag": "etag-offer-standard-v2",
+                  "xdm:result": "disqualified",
+                  "xdm:component": "hds",
+                  "xdm:stage": "itemCountSelection",
+                  "xdm:rankingScore": 72.0,
+                  "xdm:rank": 2,
+                  "xdm:disqualificationReason": {
+                    "xdm:type": "decisionPolicyItemCountLimit",
+                    "xdm:itemCount": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

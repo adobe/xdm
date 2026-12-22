@@ -1,0 +1,379 @@
+{
+  "meta:license": [
+    "Copyright 2026 Adobe Systems Incorporated. All rights reserved.",
+    "This work is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license",
+    "you may not use this file except in compliance with the License. You may obtain a copy",
+    "of the License at https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "$id": "https://ns.adobe.com/experience/decisioning/decision-record",
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "title": "ExD Decision Record",
+  "description": "Captures a retrospective record of one ExD decision: correlation identifiers, bounded context, per-offer-item selection and disqualification results, and pruned Edge Lookup Service values. Writers must exclude profile identities and profile attributes, including from contextData.json, elsData.records[].lookupKey, and elsData.records[].attributesJSON; this producer obligation is not enforced by the schema. Join to the decision profile snapshot by exdRequestID.",
+  "type": "object",
+  "meta:extensible": true,
+  "meta:abstract": true,
+  "meta:intendedToExtend": ["https://ns.adobe.com/xdm/context/experienceevent"],
+  "definitions": {
+    "decision-record": {
+      "type": "object",
+      "properties": {
+        "https://ns.adobe.com/experience/decisioning/decisionRecord": {
+          "title": "Decision Record",
+          "type": "object",
+          "description": "A retrospective record of one ExD decision request.",
+          "properties": {
+            "xdm:exdRequestID": {
+              "title": "ExD Request ID",
+              "type": "string",
+              "description": "The identifier of the ExD decision request. Joins the decision record to the corresponding decision profile snapshot and proposition interaction events."
+            },
+            "xdm:decisionPolicyIDs": {
+              "title": "Decision Policy IDs",
+              "type": "array",
+              "description": "The identifiers of the decision policies evaluated for the decision request.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "xdm:correlationIDs": {
+              "title": "Correlation IDs",
+              "type": "object",
+              "description": "Identifiers supplied by the calling Journey Optimizer runtime.",
+              "properties": {
+                "xdm:campaignID": {
+                  "title": "Campaign ID",
+                  "type": "string",
+                  "description": "The identifier of the Journey Optimizer campaign."
+                },
+                "xdm:campaignVersionID": {
+                  "title": "Campaign Version ID",
+                  "type": "string",
+                  "description": "The identifier of the Journey Optimizer campaign version."
+                },
+                "xdm:journeyID": {
+                  "title": "Journey ID",
+                  "type": "string",
+                  "description": "The identifier of the Journey Optimizer journey."
+                },
+                "xdm:journeyVersionID": {
+                  "title": "Journey Version ID",
+                  "type": "string",
+                  "description": "The identifier of the Journey Optimizer journey version."
+                },
+                "xdm:messageID": {
+                  "title": "Message ID",
+                  "type": "string",
+                  "description": "The identifier of the Journey Optimizer message."
+                }
+              }
+            },
+            "xdm:contextData": {
+              "title": "Context Data",
+              "type": "object",
+              "description": "The bounded request context used by the decision.",
+              "properties": {
+                "xdm:json": {
+                  "title": "Context Data JSON",
+                  "type": "string",
+                  "description": "The context data, such as datastream, journey event, or action context, serialized as a JSON string."
+                }
+              }
+            },
+            "xdm:decisionDetails": {
+              "title": "Decision Details",
+              "type": "object",
+              "description": "Evaluation results for the decision request.",
+              "properties": {
+                "xdm:policyResults": {
+                  "title": "Policy Results",
+                  "type": "array",
+                  "description": "One entry for each decision policy evaluated for the decision request.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "xdm:decisionPolicyID": {
+                        "title": "Decision Policy ID",
+                        "type": "string",
+                        "description": "The identifier of the evaluated decision policy."
+                      },
+                      "xdm:decisionPolicyIndex": {
+                        "title": "Decision Policy Index",
+                        "type": "integer",
+                        "description": "The 0-based position of the decision policy in the decision request.",
+                        "minimum": 0
+                      },
+                      "xdm:itemCount": {
+                        "title": "Item Count",
+                        "type": "integer",
+                        "description": "Item count of the decision policy as reported by the decisioning service.",
+                        "minimum": 0
+                      },
+                      "xdm:selectionStrategyResults": {
+                        "title": "Selection Strategy Results",
+                        "type": "array",
+                        "description": "One entry for each selection strategy evaluated in the decision policy.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "xdm:selectionStrategyID": {
+                              "title": "Selection Strategy ID",
+                              "type": "string",
+                              "description": "The identifier of the evaluated selection strategy."
+                            },
+                            "xdm:ranking": {
+                              "title": "Ranking",
+                              "type": "object",
+                              "description": "The ranking method and ranking entity version used by the selection strategy.",
+                              "properties": {
+                                "xdm:type": {
+                                  "title": "Ranking Type",
+                                  "type": "string",
+                                  "description": "The ranking method used by the selection strategy.",
+                                  "meta:enum": {
+                                    "priority": "Priority",
+                                    "formula": "Formula",
+                                    "aiModel": "AI Model"
+                                  }
+                                },
+                                "xdm:entityID": {
+                                  "title": "Ranking Entity ID",
+                                  "type": "string",
+                                  "description": "The identifier of the ranking entity, such as a ranking formula or AI model, used by the selection strategy."
+                                },
+                                "xdm:etag": {
+                                  "title": "Ranking Entity Etag",
+                                  "type": "string",
+                                  "description": "The version (entity tag) of the ranking entity at decision time."
+                                }
+                              }
+                            },
+                            "xdm:offerItemResults": {
+                              "title": "Offer Item Results",
+                              "type": "array",
+                              "description": "One entry for each offer item evaluated in the selection strategy.",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "xdm:offerItemID": {
+                                    "title": "Offer Item ID",
+                                    "type": "string",
+                                    "description": "The identifier of the evaluated offer item."
+                                  },
+                                  "xdm:offerItemEtag": {
+                                    "title": "Offer Item Etag",
+                                    "type": "string",
+                                    "description": "The version (entity tag) of the offer item evaluated."
+                                  },
+                                  "xdm:result": {
+                                    "title": "Result",
+                                    "type": "string",
+                                    "description": "The outcome for the offer item in this selection strategy.",
+                                    "meta:enum": {
+                                      "selected": "Selected",
+                                      "disqualified": "Disqualified"
+                                    }
+                                  },
+                                  "xdm:component": {
+                                    "title": "Component",
+                                    "type": "string",
+                                    "description": "The decisioning component that determined the result.",
+                                    "meta:enum": {
+                                      "xds": "XDS",
+                                      "hds": "HDS",
+                                      "udSdk": "UD SDK"
+                                    }
+                                  },
+                                  "xdm:stage": {
+                                    "title": "Stage",
+                                    "type": "string",
+                                    "description": "The evaluation stage at which the result was determined. Known values are listed; additional stages may be added.",
+                                    "meta:enum": {
+                                      "eligibility": "Eligibility",
+                                      "frequencyCapping": "Frequency Capping",
+                                      "itemCountSelection": "Item Count Selection",
+                                      "finalSelection": "Final Selection"
+                                    }
+                                  },
+                                  "xdm:rankingScore": {
+                                    "title": "Ranking Score",
+                                    "type": "number",
+                                    "description": "The ranking score calculated for the offer item. Present only when the offer item was ranked."
+                                  },
+                                  "xdm:rank": {
+                                    "title": "Rank",
+                                    "type": "integer",
+                                    "description": "The 1-based rank of the offer item within the selection strategy. Present only when the offer item was ranked.",
+                                    "minimum": 1
+                                  },
+                                  "xdm:disqualificationReason": {
+                                    "title": "Disqualification Reason",
+                                    "type": "object",
+                                    "description": "The reason the offer item was disqualified. Present only for disqualified offer items. The type property identifies which of the other properties apply.",
+                                    "properties": {
+                                      "xdm:type": {
+                                        "title": "Disqualification Reason Type",
+                                        "type": "string",
+                                        "description": "The kind of rule or limit that disqualified the offer item. Known values are listed; additional reasons may be added as the decisioning service records them.",
+                                        "meta:enum": {
+                                          "eligibilityRule": "Eligibility Rule",
+                                          "frequencyCap": "Frequency Cap",
+                                          "decisionPolicyItemCountLimit": "Decision Policy Item Count Limit"
+                                        }
+                                      },
+                                      "xdm:eligibilityRuleID": {
+                                        "title": "Eligibility Rule ID",
+                                        "type": "string",
+                                        "description": "The identifier of the eligibility rule that disqualified the offer item. Applies when the type is eligibilityRule."
+                                      },
+                                      "xdm:eligibilityRuleEtag": {
+                                        "title": "Eligibility Rule Etag",
+                                        "type": "string",
+                                        "description": "The version (entity tag) of the eligibility rule at decision time. Applies when the type is eligibilityRule."
+                                      },
+                                      "xdm:configIndex": {
+                                        "title": "Frequency Capping Configuration Index",
+                                        "type": "integer",
+                                        "description": "The 1-based index of the offer item's frequency capping configuration that disqualified the offer item. Applies when the type is frequencyCap.",
+                                        "minimum": 1
+                                      },
+                                      "xdm:counterID": {
+                                        "title": "Counter ID",
+                                        "type": "string",
+                                        "description": "The identifier of the frequency capping counter. Applies when the type is frequencyCap."
+                                      },
+                                      "xdm:counterValue": {
+                                        "title": "Counter Value",
+                                        "type": "integer",
+                                        "description": "The value of the frequency capping counter observed at decision time. Applies when the type is frequencyCap."
+                                      },
+                                      "xdm:limit": {
+                                        "title": "Frequency Capping Limit",
+                                        "type": "integer",
+                                        "description": "The frequency capping threshold applied at decision time. Applies when the type is frequencyCap."
+                                      },
+                                      "xdm:event": {
+                                        "title": "Frequency Capping Event",
+                                        "type": "string",
+                                        "description": "The event type counted by the frequency capping configuration, for example decisioning. Applies when the type is frequencyCap."
+                                      },
+                                      "xdm:placement": {
+                                        "title": "Frequency Capping Placement",
+                                        "type": "string",
+                                        "description": "The placement to which the frequency capping configuration applies. Applies when the type is frequencyCap."
+                                      },
+                                      "xdm:itemCount": {
+                                        "title": "Decision Policy Item Count",
+                                        "type": "integer",
+                                        "description": "The decision policy item count that excluded the offer item. Applies when the type is decisionPolicyItemCountLimit.",
+                                        "minimum": 0
+                                      }
+                                    }
+                                  },
+                                  "xdm:elsReferences": {
+                                    "title": "Edge Lookup Service References",
+                                    "type": "array",
+                                    "description": "References to the Edge Lookup Service records supplied to the evaluation of this offer item.",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "xdm:snapshotID": {
+                                          "title": "Snapshot ID",
+                                          "type": "string",
+                                          "description": "The snapshot identifier of a record in the decision record's Edge Lookup Service records."
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "xdm:elsData": {
+              "title": "Edge Lookup Service Data",
+              "type": "object",
+              "description": "The Edge Lookup Service records supplied to the decision evaluation.",
+              "properties": {
+                "xdm:fetchStatus": {
+                  "title": "Fetch Status",
+                  "type": "string",
+                  "description": "The outcome of fetching Edge Lookup Service records for the decision request.",
+                  "meta:enum": {
+                    "success": "Success",
+                    "notRequired": "Not Required",
+                    "disabled": "Disabled",
+                    "error": "Error"
+                  }
+                },
+                "xdm:records": {
+                  "title": "Records",
+                  "type": "array",
+                  "description": "One entry for each dataset and lookup key supplied to the decision evaluation.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "xdm:snapshotID": {
+                        "title": "Snapshot ID",
+                        "type": "string",
+                        "description": "The identifier of this record, unique within the decision record. Offer item results reference the record by this identifier."
+                      },
+                      "xdm:datasetID": {
+                        "title": "Dataset ID",
+                        "type": "string",
+                        "description": "The identifier of the Experience Platform lookup dataset from which the record was fetched."
+                      },
+                      "xdm:lookupKey": {
+                        "title": "Lookup Key",
+                        "type": "string",
+                        "description": "The lookup key used to fetch the record."
+                      },
+                      "xdm:lookupStatus": {
+                        "title": "Lookup Status",
+                        "type": "string",
+                        "description": "The outcome of the lookup for this dataset and lookup key.",
+                        "meta:enum": {
+                          "found": "Found",
+                          "notFound": "Not Found",
+                          "error": "Error"
+                        }
+                      },
+                      "xdm:fetchedAt": {
+                        "title": "Fetched At",
+                        "type": "string",
+                        "description": "The time at which the decisioning service captured the record. This is not a version of the Edge Lookup Service source record.",
+                        "format": "date-time"
+                      },
+                      "xdm:attributesJSON": {
+                        "title": "Attributes JSON",
+                        "type": "string",
+                        "description": "The pruned Edge Lookup Service record values captured for this decision, serialized as a JSON string. Captured values keep their original paths, JSON value types, and array and object structure, with explicit null values distinct from absent keys. An absent serialized field does not establish whether it was required by an expression or was not captured, especially when lookup failed or capture was incomplete."
+                      },
+                      "xdm:isComplete": {
+                        "title": "Is Complete",
+                        "type": "boolean",
+                        "description": "Indicates whether capture of the attributes referenced by the decision was complete for this record, not whether all source attributes were recorded. False when capture was incomplete, for example because values were truncated to bound the record size. Interpret together with lookupStatus; completeness does not identify which absent fields were required by an expression."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": ["xdm:exdRequestID"]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/definitions/decision-record"
+    }
+  ],
+  "meta:status": "experimental"
+}

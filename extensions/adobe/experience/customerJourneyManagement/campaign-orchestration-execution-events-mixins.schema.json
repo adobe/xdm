@@ -70,15 +70,15 @@
               "type": "object",
               "description": "Metadata about the Orchestrated Campaign canvas activity emitting the event.",
               "properties": {
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/activityID": {
-                  "title": "Activity ID",
-                  "type": "string",
-                  "description": "Identifier of the activity on the Orchestrated Campaign canvas."
-                },
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": {
                   "title": "Activity Name",
                   "type": "string",
-                  "description": "Display name of the activity."
+                  "description": "Internal name or identifier of the activity on the Orchestrated Campaign canvas."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/label": {
+                  "title": "Activity Label",
+                  "type": "string",
+                  "description": "Human-readable label of the activity."
                 },
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/type": {
                   "title": "Activity Type",
@@ -108,10 +108,10 @@
                   "meta:xdmType": "long",
                   "description": "Number of records flowing through this outgoing transition."
                 },
-                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/targetActivityID": {
-                  "title": "Target Activity ID",
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/targetActivityName": {
+                  "title": "Target Activity Name",
                   "type": "string",
-                  "description": "Identifier of the destination activity for this outgoing transition."
+                  "description": "Internal name of the destination activity for this outgoing transition."
                 },
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/duration": {
                   "title": "Duration",

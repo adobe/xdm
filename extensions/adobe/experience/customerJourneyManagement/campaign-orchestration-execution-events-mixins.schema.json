@@ -117,7 +117,7 @@
                   "title": "Duration",
                   "type": "integer",
                   "meta:xdmType": "long",
-                  "description": "Duration of the task execution in milliseconds."
+                  "description": "Duration of this outgoing transition in milliseconds."
                 }
               }
             },

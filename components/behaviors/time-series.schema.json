@@ -123,7 +123,9 @@
             "media.downloaded": "Media downloaded content",
             "media.customTracking": "Media custom tracking",
             "location.entry": "Location entry",
-            "location.exit": "Location exit"
+            "location.exit": "Location exit",
+            "orchestratedCampaign.transition": "Orchestrated Campaign Transition",
+            "orchestratedCampaign.lifecycle": "Orchestrated Campaign Lifecycle"
           },
           "meta:titleId": "time-series##xdm:eventType##title##79221",
           "meta:descriptionId": "time-series##xdm:eventType##description##27681",

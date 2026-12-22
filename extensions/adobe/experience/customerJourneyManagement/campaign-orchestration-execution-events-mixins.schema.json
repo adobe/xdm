@@ -1,0 +1,147 @@
+{
+  "meta:license": [
+    "Copyright 2026 Adobe Systems Incorporated. All rights reserved.",
+    "This work is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license",
+    "you may not use this file except in compliance with the License. You may obtain a copy",
+    "of the License at https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestrationExecutionEventsFields",
+  "title": "Campaign Orchestration Execution Events Field Group",
+  "type": "object",
+  "description": "Field group for Orchestrated Campaign transition execution events (campaign metadata, execution instance, activity, outgoing transitions, and runtime diagnostics). Extends the XDM Summary Metrics class independently of campaign lifecycle fields.",
+  "meta:intendedToExtend": ["https://ns.adobe.com/xdm/classes/summarymetrics"],
+  "meta:extensible": true,
+  "meta:abstract": true,
+  "definitions": {
+    "campaign-orchestration-execution-events": {
+      "properties": {
+        "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign": {
+          "title": "Orchestrated Campaign",
+          "type": "object",
+          "description": "Identifiers and metadata for the Orchestrated Campaign associated with the event.",
+          "properties": {
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/campaignID": {
+              "title": "Orchestrated Campaign ID",
+              "type": "string",
+              "description": "Unique identifier of the Orchestrated Campaign."
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/versionID": {
+              "title": "Orchestrated Campaign Version ID",
+              "type": "string",
+              "description": "Identifier of the published version of the Orchestrated Campaign."
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/name": {
+              "title": "Orchestrated Campaign Name",
+              "type": "string",
+              "description": "Display name of the Orchestrated Campaign."
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/orchestratedCampaign/version": {
+              "title": "Orchestrated Campaign Version",
+              "type": "string",
+              "description": "Version number of the Orchestrated Campaign."
+            }
+          }
+        },
+        "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution": {
+          "title": "Campaign Orchestration Execution",
+          "type": "object",
+          "description": "Details of an Orchestrated Campaign transition execution event.",
+          "properties": {
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/instance": {
+              "title": "Execution Instance",
+              "type": "object",
+              "description": "Details of the Orchestrated Campaign execution run instance.",
+              "properties": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/executionID": {
+                  "title": "Execution ID",
+                  "type": "string",
+                  "description": "Unique identifier for a single execution run of the Orchestrated Campaign."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/isSimulation": {
+                  "title": "Is Simulation",
+                  "type": "boolean",
+                  "description": "Indicates whether the execution run was triggered in simulation (test) mode."
+                }
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/activity": {
+              "title": "Activity",
+              "type": "object",
+              "description": "Metadata about the Orchestrated Campaign canvas activity emitting the event.",
+              "properties": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": {
+                  "title": "Activity Name",
+                  "type": "string",
+                  "description": "Internal name or identifier of the activity on the Orchestrated Campaign canvas."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/label": {
+                  "title": "Activity Label",
+                  "type": "string",
+                  "description": "Human-readable label of the activity."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/type": {
+                  "title": "Activity Type",
+                  "type": "string",
+                  "description": "Type of the activity, for example readAEPAudience, saveDCGroup, split or ajoEmailCampaign."
+                }
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/transition": {
+              "title": "Transition",
+              "type": "object",
+              "description": "Details of an outgoing transition from the activity.",
+              "properties": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/name": {
+                  "title": "Transition Name",
+                  "type": "string",
+                  "description": "Internal name or identifier of the outgoing transition."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/label": {
+                  "title": "Transition Label",
+                  "type": "string",
+                  "description": "Human-readable label of the outgoing transition."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/rowCount": {
+                  "title": "Transition Row Count",
+                  "type": "integer",
+                  "meta:xdmType": "long",
+                  "description": "Number of records flowing through this outgoing transition."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/targetActivityName": {
+                  "title": "Target Activity Name",
+                  "type": "string",
+                  "description": "Internal name of the destination activity for this outgoing transition."
+                },
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/duration": {
+                  "title": "Duration",
+                  "type": "integer",
+                  "meta:xdmType": "long",
+                  "description": "Duration of this outgoing transition in milliseconds."
+                }
+              }
+            },
+            "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/debugInfo": {
+              "title": "Debug Info",
+              "type": "object",
+              "description": "Diagnostic information for tracing the execution event.",
+              "properties": {
+                "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/requestID": {
+                  "title": "Request ID",
+                  "type": "string",
+                  "description": "Request identifier used for end-to-end diagnostic tracing."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/definitions/campaign-orchestration-execution-events"
+    }
+  ],
+  "meta:status": "experimental"
+}

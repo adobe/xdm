@@ -114,10 +114,10 @@
                   "description": "Identifier of the destination activity for this outgoing transition."
                 },
                 "https://ns.adobe.com/experience/customerJourneyManagement/campaignOrchestration/execution/duration": {
-                  "title": "Transition Duration",
+                  "title": "Duration",
                   "type": "integer",
                   "meta:xdmType": "long",
-                  "description": "Duration of the transition in milliseconds."
+                  "description": "Duration of the task execution in milliseconds."
                 }
               }
             },
